@@ -63,7 +63,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
     try {
       const response = await fetch("https://formsubmit.co/ajax/absalew1234@gmail.com", {
         method: "POST",
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
@@ -85,9 +85,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
       }
     } catch (error) {
       console.warn("AJAX submission failed, engaging native form fallback:", error);
-      
       try {
-        // Create an automated form submission fallback to guarantee delivery bypassing CORS/Adblockers
         const fallbackForm = document.createElement("form");
         fallbackForm.method = "POST";
         fallbackForm.action = "https://formsubmit.co/absalew1234@gmail.com";
@@ -126,290 +124,290 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
     }
   };
 
-
   return (
-    <section id="contact" className="py-24 bg-church-cream dark:bg-church-night transition-colors duration-500">
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionHeader
-          align="center"
-          tag={t.tag}
-          title={t.title}
-          className="mb-16"
-        />
+    <section id="contact" className="bg-church-cream dark:bg-slate-950 overflow-hidden transition-colors duration-500">
+      <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+        <SectionHeader align="center" tag={t.tag} title={t.title} className="mb-14 md:mb-20" />
 
-        <div className="max-w-5xl mx-auto grid md:grid-cols-5 gap-12 items-start">
-          {/* Contact Info & Donations */}
-          <div className="md:col-span-2 space-y-10 order-2 md:order-1">
-            <div className="space-y-4">
-              <h3 className="text-2xl font-serif font-bold text-church-blue dark:text-church-gold uppercase tracking-widest text-sm border-b border-church-gold/20 pb-2">
-                {t.contactInfo}
-              </h3>
-              <p className="text-church-blue/60 dark:text-gray-400 text-sm leading-relaxed">
-                Rooted in truth, living in community. Get to know the people and the history behind our church.
-              </p>
-            </div>
+        {/* ---- Intro cards: Contact + Donations ---- */}
+        <motion.div
+          initial={{ opacity: 0, y: -16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="v2-glass rounded-3xl p-8 shadow-elev-2 transition-colors duration-500 md:p-10"
+        >
+          {/* Main info — bigger */}
+          <div className="mb-10">
+            <h3 className="v2-tag mb-4">{t.contactInfo}</h3>
+            <p className="max-w-xl text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+              Rooted in truth, living in community. Get to know the people and the history behind our church.
+            </p>
+          </div>
 
-            <div className="space-y-6">
-              {[
-                { icon: <Mail className="w-5 h-5" />, label: 'Email', value: 'info@weloseferchurch.org' },
-                { icon: <Phone className="w-5 h-5" />, label: 'Phone', value: '+251 (11) 612 3456' },
-                { icon: <MapPin className="w-5 h-5" />, label: 'Location', value: translations[lang].location.addressValue }
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 48 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-                  transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex items-center gap-5 group"
+          {/* Info chips */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[
+              { icon: <Mail className="h-5 w-5 text-church-gold" />, label: 'Email', value: 'info@weloseferchurch.org', href: undefined as string | undefined },
+              { icon: <Phone className="h-5 w-5 text-church-gold" />, label: 'Phone', value: '+251 (11) 612 3456', href: 'tel:+251116123456' },
+              { icon: <MapPin className="h-5 w-5 text-church-gold" />, label: 'Location', value: translations[lang].location.addressValue, href: undefined as string | undefined },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-church-gold/30 hover:shadow-md dark:border-slate-700/50 dark:bg-slate-900/70"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm group-hover:bg-church-gold transition-colors">
+                  {item.icon}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-sans text-[10px] font-bold uppercase tracking-[0.26em] text-slate-500 dark:text-slate-400">{item.label}</p>
+                  <p className="mt-0.5 truncate font-sans text-sm font-medium text-slate-900 dark:text-slate-200">{item.value}</p>
+                </div>
+                {item.href && (
+                  <a href={item.href} className="opacity-50 transition-opacity hover:opacity-100" aria-label={`Call ${item.label}`}>
+                    <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M8 4L7 4.01a11 11 0 0 0 9.8 9.8V7M4 4l1 1a14 14 0 0 0 16 16l-2 2M3 21l6-6 4 4 6-6"/></svg>
+                  </a>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* ---- Donation / Banks ---- */}
+        <div className="mt-8 grid gap-8 md:grid-cols-5 md:gap-12">
+          {/* Donation card (2/5) */}
+          <div className="space-y-6 md:col-span-2">
+            <motion.h3
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              className="flex items-center gap-3 font-serif text-xl font-bold text-slate-900 dark:text-white md:text-2xl lg:text-3xl"
+            >
+              <Landmark className="h-6 w-6 text-church-gold" />
+              {(t as Record<string, string>).donationTitle || 'Support Our Church'}
+            </motion.h3>
+
+            <div className="relative space-y-4">
+              {/* Supporting summary */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="v2-glass rounded-3xl p-6 shadow-md transition-colors duration-500"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600/15 to-purple-700/25">
+                    <span className="relative h-3 w-3 rounded-full bg-purple-600 shadow-lg shadow-purple-600/40" />
+                  </div>
+                  <div>
+                    <p className="font-serif text-[10px] font-bold uppercase tracking-[0.24em] text-purple-700 dark:text-purple-400">{(t as Record<string, string>).cbeTitle || 'Commercial Bank of Ethiopia'}</p>
+                    <p className="mt-0.5 font-mono font-bold text-lg text-slate-900 dark:text-white tracking-wider">1000562244167</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => copyToClipboard('1000562244167', 'cbe')}
+                  className="mt-4 inline-flex items-center gap-2 text-xs font-serif font-bold text-purple-700 transition-all hover:text-church-gold active:scale-95 dark:text-purple-300 dark:hover:text-church-gold"
                 >
-                  <div className="w-12 h-12 bg-church-blue dark:bg-church-nightCard rounded-2xl flex items-center justify-center text-church-gold group-hover:bg-church-gold group-hover:text-white transition-all">
-                    {item.icon}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[10px] uppercase font-bold text-gray-400 tracking-widest">{item.label}</p>
-                    <p className="text-church-blue dark:text-gray-200 font-medium text-sm break-words">{item.value}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+                  {copiedBank === 'cbe' ? (
+                    <>
+                      <Check className="h-4 w-4 text-emerald-600" /> <span className="text-emerald-600">{lang === 'am' ? 'ተገልብጷል' : 'Copied'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" /> <span>{lang === 'am' ? 'የአካውንት ቁጥር ገልብጥ' : 'Copy Account Number'}</span>
+                    </>
+                  )}
+                </button>
+              </motion.div>
 
-            {/* Donation / Banks Info */}
-            <div className="pt-8 border-t border-church-gold/20 space-y-6">
-              <div>
-                <h3 className="text-xl font-serif font-bold text-church-blue dark:text-church-gold uppercase tracking-wider border-b border-church-gold/20 pb-2 flex items-center gap-2">
-                  <Landmark className="w-5 h-5 text-church-gold" />
-                  {(t as Record<string, string>).donationTitle || 'Support Our Church'}
-                </h3>
-              </div>
-              <div className="space-y-5">
-                {/* Bank 1 - CBE */}
-                <div className="p-6 bg-white dark:bg-church-nightCard/80 rounded-2xl border-2 border-purple-100 dark:border-purple-900/40 shadow-md flex flex-col justify-between gap-4 relative overflow-hidden transition-all hover:scale-[1.02] hover:shadow-xl group">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-2.5 h-2.5 rounded-full bg-purple-600 shadow-sm shadow-purple-600/50"></div>
-                      <span className="text-xs font-bold text-purple-700 dark:text-purple-400 uppercase tracking-widest font-sans">
-                        {(t as Record<string, string>).cbeTitle || 'Commercial Bank of Ethiopia'}
-                      </span>
-                    </div>
-                    <span className="text-xl sm:text-2xl md:text-3xl font-mono font-bold text-church-blue dark:text-white tracking-wider block selection:bg-church-gold selection:text-white mt-1 leading-tight break-all">
-                      1000562244167
-                    </span>
+              {/* Secondary bank card */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="v2-glass rounded-3xl p-6 shadow-md transition-colors duration-500"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/15 to-amber-600/25">
+                    <span className="relative h-3 w-3 rounded-full bg-amber-500 shadow-lg shadow-amber-500/40" />
                   </div>
-                  <button
-                    onClick={() => copyToClipboard('1000562244167', 'cbe')}
-                    className="relative z-10 self-end flex items-center gap-2 px-4 py-2 bg-purple-500/10 dark:bg-purple-500/20 hover:bg-church-gold hover:text-white dark:hover:bg-church-gold text-purple-700 dark:text-purple-300 text-xs font-serif font-bold rounded-xl transition-all shadow-sm active:scale-95"
-                  >
-                    {copiedBank === 'cbe' ? (
-                      <>
-                        <Check className="w-4 h-4 text-emerald-500 group-hover:text-white" />
-                        <span className="text-emerald-600 dark:text-emerald-400 group-hover:text-white">{lang === 'am' ? 'ተገልብጧል' : 'Copied'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>{lang === 'am' ? 'የአካውንት ቁጥር ገልብጥ' : 'Copy Account Number'}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {/* Bank 2 - Abay */}
-                <div className="p-6 bg-white dark:bg-church-nightCard/80 rounded-2xl border-2 border-amber-100 dark:border-amber-900/40 shadow-md flex flex-col justify-between gap-4 relative overflow-hidden transition-all hover:scale-[1.02] hover:shadow-xl group">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-sm shadow-amber-500/50"></div>
-                      <span className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest font-sans">
-                        {(t as Record<string, string>).abayTitle || 'Abay Bank'}
-                      </span>
-                    </div>
-                    <span className="text-xl sm:text-2xl md:text-3xl font-mono font-bold text-church-blue dark:text-white tracking-wider block selection:bg-church-gold selection:text-white mt-1 leading-tight break-all">
-                      1722119984318015
-                    </span>
+                  <div>
+                    <p className="font-serif text-[10px] font-bold uppercase tracking-[0.24em] text-amber-700 dark:text-amber-400">{(t as Record<string, string>).abayTitle || 'Abay Bank'}</p>
+                    <p className="mt-0.5 font-mono font-bold text-lg text-slate-900 dark:text-white tracking-wider">1722119984318015</p>
                   </div>
-                  <button
-                    onClick={() => copyToClipboard('1722119984318015', 'abay')}
-                    className="relative z-10 self-end flex items-center gap-2 px-4 py-2 bg-amber-500/10 dark:bg-amber-500/20 hover:bg-church-gold hover:text-white dark:hover:bg-church-gold text-amber-700 dark:text-amber-300 text-xs font-serif font-bold rounded-xl transition-all shadow-sm active:scale-95"
-                  >
-                    {copiedBank === 'abay' ? (
-                      <>
-                        <Check className="w-4 h-4 text-emerald-500 group-hover:text-white" />
-                        <span className="text-emerald-600 dark:text-emerald-400 group-hover:text-white">{lang === 'am' ? 'ተገልብጧል' : 'Copied'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>{lang === 'am' ? 'የአካውንት ቁጥር ገልብጥ' : 'Copy Account Number'}</span>
-                      </>
-                    )}
-                  </button>
                 </div>
-              </div>
+                <button
+                  onClick={() => copyToClipboard('1722119984318015', 'abay')}
+                  className="mt-4 inline-flex items-center gap-2 text-xs font-serif font-bold text-amber-700 transition-all hover:text-church-gold active:scale-95 dark:text-amber-300 dark:hover:text-church-gold"
+                >
+                  {copiedBank === 'abay' ? (
+                    <>
+                      <Check className="h-4 w-4 text-emerald-600" /> <span className="text-emerald-600">{lang === 'am' ? 'ተገልብጷል' : 'Copied'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" /> <span>{lang === 'am' ? 'የአካውንት ቁጥር ገልብጥ' : 'Copy Account Number'}</span>
+                    </>
+                  )}
+                </button>
+              </motion.div>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="md:col-span-3 bg-church-blue dark:bg-church-nightCard p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden order-1 md:order-2 self-stretch flex flex-col justify-between"
+          {/* ---- Contact Form (3/5) ---- */}
+          <motion.form
+            onSubmit={handleFormSubmit}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7 }}
+            className="v2-glass relative flex flex-col justify-between rounded-3xl p-8 shadow-2xl shadow-church-blue/10 transition-colors duration-500 md:col-span-3 md:p-10"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-church-gold/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
-            
-            <form onSubmit={handleFormSubmit} className="relative z-10 space-y-6">
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div className="space-y-1">
-                  <label className="text-xs font-bold text-church-gold uppercase tracking-[0.2em] ml-1">{t.name}</label>
-                  <input 
-                    type="text" 
+            <div className="space-y-5">
+              {/* Big heading + lead */}
+              <div className="mb-2">
+                <h3 className="font-serif text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">{t.title}</h3>
+                <p className="mt-1 font-sans text-sm leading-relaxed text-slate-500 dark:text-slate-400">{t.contactInfo}</p>
+              </div>
+
+              {/* Name + Email — floating-ish labels */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="relative">
+                  <label htmlFor="ct-name" className="mb-1.5 block font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">{t.name}</label>
+                  <input
+                    id="ct-name"
+                    type="text"
                     required
                     value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white focus:border-church-gold/50 outline-none transition-all font-sans" 
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your Name"
+                    className="w-full rounded-2xl border-2 border-slate-200/80 bg-white px-4 py-3.5 font-sans text-slate-900 shadow-sm transition-all focus:border-church-gold focus:shadow-[0_0_0_3px_rgba(207,181,59,0.15)] dark:border-slate-700/60 dark:bg-slate-900 dark:text-white"
                   />
                 </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-bold text-church-gold uppercase tracking-[0.2em] ml-1">{t.email}</label>
-                  <input 
-                    type="email" 
+                <div className="relative">
+                  <label htmlFor="ct-email" className="mb-1.5 block font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">{t.email}</label>
+                  <input
+                    id="ct-email"
+                    type="email"
                     required
                     value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white focus:border-church-gold/50 outline-none transition-all font-sans" 
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="Email Address"
+                    className="w-full rounded-2xl border-2 border-slate-200/80 bg-white px-4 py-3.5 font-sans text-slate-900 shadow-sm transition-all focus:border-church-gold focus:shadow-[0_0_0_3px_rgba(207,181,59,0.15)] dark:border-slate-700/60 dark:bg-slate-900 dark:text-white"
                   />
                 </div>
               </div>
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-church-gold uppercase tracking-[0.2em] ml-1">{t.message}</label>
-                <textarea 
+
+              {/* Message textarea */}
+              <div className="relative">
+                <label htmlFor="ct-message" className="mb-1.5 block font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">{t.message}</label>
+                <textarea
+                  id="ct-message"
                   required
                   value={formData.message}
-                  onChange={(e) => setFormData({...formData, message: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={4}
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white focus:border-church-gold/50 outline-none transition-all font-sans resize-none" 
                   placeholder="How can we help you?"
-                ></textarea>
-              </div>
-              
-              <button 
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-church-gold text-white font-black py-4 rounded-2xl shadow-xl shadow-black/20 hover:bg-church-gold/90 disabled:opacity-50 disabled:scale-100 disabled:hover:bg-church-gold transition-all flex items-center justify-center gap-3 group"
-              >
-                <span className="uppercase tracking-widest text-xs">
-                  {isSubmitting ? (lang === 'am' ? 'በመላክ ላይ...' : 'Sending...') : t.send}
-                </span>
-                <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </button>
-
-              {status && (
-                <motion.p 
-                  initial={{ opacity: 0 }} 
-                  animate={{ opacity: 1 }} 
-                  className="text-church-gold text-center text-sm font-sans italic"
-                >
-                  {status}
-                </motion.p>
-              )}
-            </form>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Custom Confirmation Modal */}
-      <AnimatePresence>
-        {showConfirmModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/70 backdrop-blur-md"
-              onClick={() => setShowConfirmModal(false)}
-            />
-            {/* Modal Content */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-              className="relative w-full max-w-lg bg-slate-900 border border-church-gold/30 rounded-[2.5rem] p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-10 overflow-hidden flex flex-col"
-            >
-              {/* Gold light burst in the back */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-church-gold/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
-
-              {/* Header Icon */}
-              <div className="mx-auto w-14 h-14 bg-church-gold/10 rounded-full flex items-center justify-center text-church-gold border border-church-gold/20 mb-6">
-                <AlertTriangle className="w-7 h-7" />
-              </div>
-
-              {/* Modal Title */}
-              <h3 className="text-xl md:text-2xl font-serif font-bold text-white text-center mb-2">
-                {ct.confirmTitle}
-              </h3>
-              <p className="text-sm text-gray-300 text-center mb-6">
-                {ct.confirmQuestion}
-              </p>
-
-              {/* Message Summary Card */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-4 text-left max-h-[220px] overflow-y-auto mb-8 font-sans">
-                <div className="flex flex-col gap-0.5 border-b border-white/5 pb-2">
-                  <span className="text-[10px] uppercase font-bold text-church-gold/70 tracking-wider">
-                    {ct.nameLabel}
-                  </span>
-                  <span className="text-sm text-white font-medium">
-                    {formData.name}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-0.5 border-b border-white/5 pb-2">
-                  <span className="text-[10px] uppercase font-bold text-church-gold/70 tracking-wider">
-                    {ct.emailLabel}
-                  </span>
-                  <span className="text-sm text-white font-medium break-all">
-                    {formData.email}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-[10px] uppercase font-bold text-church-gold/70 tracking-wider">
-                    {ct.messageLabel}
-                  </span>
-                  <p className="text-sm text-gray-200 leading-relaxed whitespace-pre-wrap">
-                    {formData.message}
+                  className="w-full resize-none rounded-2xl border-2 border-slate-200/80 bg-white px-4 py-3.5 font-sans text-slate-900 shadow-sm transition-all focus:border-church-gold focus:shadow-[0_0_0_3px_rgba(207,181,59,0.15)] dark:border-slate-700/60 dark:bg-slate-900 dark:text-white"
+                />
+                <div className="mt-2 flex flex-col gap-1">
+                  <p className="font-sans text-[10px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                    {lang === 'am'
+                      ? 'ውህደታቸውን ይፈልጉት - በሰምህን ንቁ ነን'
+                      : 'Type your inquiry — we stay active during my hours.'}
                   </p>
                 </div>
               </div>
+            </div>
 
-              {/* Buttons */}
-              <div className="grid grid-cols-2 gap-4">
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmModal(false)}
-                  className="w-full bg-white/5 hover:bg-white/10 text-white font-serif font-semibold py-3.5 rounded-xl border border-white/10 transition-all text-xs uppercase tracking-widest active:scale-95 cursor-pointer"
-                >
-                  {ct.cancelBtn}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowConfirmModal(false);
-                    executeSubmit();
-                  }}
-                  className="w-full bg-church-gold hover:bg-church-gold/90 text-white font-serif font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-church-gold/20 text-xs uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>{ct.confirmBtn}</span>
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+            {/* Status */}
+            <div className="relative mt-6 pt-4">
+              {status && (
+                <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mb-4 text-center text-sm italic text-church-gold transition-colors">
+                  {status}
+                </motion.p>
+              )}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-church-gold px-6 py-4 font-serif font-bold text-white shadow-[0_8px_24px_-8px_rgba(0,35,102,0.5)] transition-all duration-300 hover:bg-church-gold/90 hover:shadow-[0_0_0_0_rgba(0,35,102,0.6),0_0_20px_-4px_rgba(207,181,59,0.5)] active:scale-[0.99]"
+              >
+                <span className="uppercase tracking-wider text-xs text-blue-900">
+                  {isSubmitting ? (lang === 'am' ? 'በመላክ ላይ...' : 'Sending...') : t.send}
+                </span>
+                <Send className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </button>
+            </div>
+          </motion.form>
+        </div>
+
+        {/* ---- Confirm modal ---- */}
+        <AnimatePresence>
+          {showConfirmModal && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowConfirmModal(false)} className="absolute inset-0 bg-slate-950/70 backdrop-blur-md" />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97, y: 12 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                className="relative w-full max-w-lg overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.5)] dark:border-slate-700/60 dark:bg-slate-900"
+              >
+                {/* Glow */}
+                <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-church-gold/10 blur-3xl" />
+
+                <div className="p-8 md:p-10">
+                  {/* Header */}
+                  <div className="mb-6 flex items-center gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-church-gold/10 text-church-gold shadow-gold-soft">
+                      <AlertTriangle className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">{ct.confirmTitle}</h3>
+                      <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">{ct.confirmQuestion}</p>
+                    </div>
+                  </div>
+
+                  {/* Summary */}
+                  <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-white p-5 dark:border-slate-700/50 dark:bg-slate-900/70">
+                    <div className="flex flex-col gap-0.5 border-b border-slate-200/50 dark:border-slate-700/40 pb-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{ct.nameLabel}</span>
+                      <span className="text-sm font-medium text-slate-900 dark:text-slate-200">{formData.name}</span>
+                    </div>
+                    <div className="flex flex-col gap-0.5 border-b border-slate-200/50 dark:border-slate-700/40 pb-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{ct.emailLabel}</span>
+                      <span className="break-all text-sm font-medium text-slate-900 dark:text-slate-200">{formData.email}</span>
+                    </div>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{ct.messageLabel}</span>
+                      <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-300">{formData.message}</p>
+                    </div>
+                  </div>
+
+                  {/* Buttons */}
+                  <div className="mt-6 grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmModal(false)}
+                      className="cursor-pointer rounded-xl border border-slate-200/60 bg-white px-4 py-3 font-serif text-xs font-semibold text-slate-600 transition-all hover:bg-slate-50 active:scale-95 dark:border-slate-700/50 dark:bg-slate-800 dark:text-slate-300"
+                    >
+                      {ct.cancelBtn}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setShowConfirmModal(false); executeSubmit(); }}
+                      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-church-gold px-4 py-3 font-serif text-xs font-bold text-white shadow-lg shadow-church-gold/20 transition-all hover:bg-church-gold/90 active:scale-95"
+                    >
+                      <Send className="h-3.5 w-3.5" /> <span>{ct.confirmBtn}</span>
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+      </div>
     </section>
   );
 };
