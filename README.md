@@ -16,11 +16,11 @@ As a young developer living in Addis Ababa, I wanted to use my skills to give ba
 
 ### Key Features
 * **Bilingual (English / አማርኛ):** One-tap language switching with dynamic fonts, `lang`/`dir` attributes, and per-language page metadata.
-* **Interactive Landing Page:** A cinematic welcome with a drawn-gold emblem, staggered hero reveal, watermark wordmarks, and a crafted brand splash.
+* **Interactive Landing Page:** A cinematic welcome with a drawn-gold emblem, staggered hero reveal, watermark wordmarks, drifting motes, orbital rings, and a crafted brand splash.
 * **Media Gallery:** Optimized, responsive masonry gallery with a full-featured lightbox — swipe, pinch-to-zoom, pan, fullscreen, keyboard navigation, and always-visible photo counter.
-* **Events & Feast Calendar:** Filterable, paginated event grid with type/date filters, an automatic **Next Feast** spotlight, and rich event detail modals.
-* **History Timeline:** Stage-by-stage church history with tabbed sections (Evolution, Miracles, የሰንበት ትምህርት ቤት / Sunday School).
-* **Location & Contact:** Embedded map with copy-on-tap coordinates, donation bank cards, and a contact form backed by Firebase.
+* **Events & Feast Calendar:** Filterable, paginated event grid with type/date filters, an automatic **Next Feast** spotlight, tilt-on-hover cards, and rich event detail modals.
+* **History Timeline:** Stage-by-stage church history with tabbed sections (Evolution, Miracles, የሰንበት ትምህርት ቤት / Sunday School) and an alternating scroll-revealed timeline.
+* **Location & Contact:** Embedded map with copy-on-tap coordinates, transit cards, donation bank cards, and a contact form backed by a confirm-first submission flow.
 * **Custom Tab Icon (Favicon):** A customized brand icon beside the browser title.
 * **100% Open-Source & Free:** Built with open-source technologies and hosted on a free tier to stay sustainable.
 * **Lightweight & Fast:** Progressive JPEGs with lazy-loading + blur-up placeholders, prefetching, lazy Amharic fonts, and async route chunks.
@@ -34,7 +34,7 @@ As a young developer living in Addis Ababa, I wanted to use my skills to give ba
 * **Tailwind CSS** — utility-first CSS with a custom church design system
 * **Framer Motion** — premium animation and transitions
 * **React Router 6** — hash-based routing (`/#/...`) for static hosting
-* **Firebase** — authentication + backend for the contact form
+* **Firebase** — authentication support
 * **lucide-react** — lightweight icon set
 
 ## 🎨 Design System
@@ -42,7 +42,8 @@ As a young developer living in Addis Ababa, I wanted to use my skills to give ba
 * **Palette:** Royal Blue `#002366`, Deep Gold `#CFB53B`, Warm Cream `#FDFCF6`.
 * **Night mode:** A deep navy system (`#050d1f` → `#0a1830` → `#101f3e`) with ambient gold/blue radial glows and a subtle film grain.
 * **Typography:** Playfair Display (serif) + Inter (sans) for Latin; Noto Serif/Sans Ethiopic automatically for Amharic.
-* **Details:** Gold ornamental dividers, gold-tinted scrollbars, breathing-glow hero, tap-scale feedback on every interactive surface.
+* **Details:** Gold ornamental dividers, gold-tinted scrollbars, breathing-glow hero, mask-reveal headlines, orbital rings, floating dust motes, tap-scale feedback on every interactive surface.
+* **V2 redesign notes:** The UI layer was refreshed with glass surfaces, staggered reveals, a featured feast spotlight, a 5-column event grid, a cinematic hero/splash, an alternating history timeline, modernized navigation drawer, expanded location cards, and a redesigned contact form. Copy in `translations.ts` is intentionally unchanged — design/structural changes only.
 
 ## 🌐 Live Demo
 
@@ -58,7 +59,7 @@ welo-sefer-church/
 ├── public/                    # Static images (photos, hero, logo, favicon)
 ├── src/
 │   ├── main.tsx / App.tsx     # App shell: routing, theme, lang, splash, ambient bg
-│   ├── index.css              # Global design system, scrollbars, keyframes
+│   ├── index.css              # Global design system, V2 utilities, scrollbars, keyframes
 │   ├── translations.ts        # EN/AM translation dictionary
 │   ├── galleryPhotos.ts       # Optimized gallery manifest (dimensions + LQIP)
 │   ├── context/ · firebase.ts
@@ -69,7 +70,7 @@ welo-sefer-church/
 │   │   ├── PhotoLightbox.tsx  # Swipe / pinch / fullscreen lightbox
 │   │   ├── HistorySection.tsx · LocationSection.tsx · ContactSection.tsx
 │   │   ├── PremiumButton.tsx · SlideIn.tsx · SectionHeader.tsx
-│   │   ├── OrnamentDivider.tsx · AmbientBackground.tsx
+│   │   ├── OrnamentDivider.tsx · OrnamentDividerBig.tsx · AmbientBackground.tsx
 │   │   ├── ScrollProgressBar.tsx · ScrollToTopButton.tsx · AuthModal.tsx
 │   └── pages/
 │       ├── Home.tsx · History.tsx · Gallery.tsx · Events.tsx
