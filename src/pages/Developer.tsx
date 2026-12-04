@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, Send, Code2, Instagram } from 'lucide-react';
+import { Mail, Phone, Code2, Instagram } from 'lucide-react';
 import { Language, translations } from '../translations';
 
 interface DeveloperPageProps {
@@ -21,17 +21,13 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
-    
     setIsSubmitting(true);
     setStatus(lang === 'am' ? 'በመላክ ላይ...' : 'Sending message...');
 
     try {
       const response = await fetch("https://formsubmit.co/ajax/absalew1234@gmail.com", {
         method: "POST",
-        headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
@@ -40,7 +36,6 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
           _captcha: "false"
         })
       });
-
       if (response.ok) {
         setStatus(lang === 'am' ? 'መልእክትዎ በተሳካ ሁኔታ ተልኳል!' : 'Message sent successfully!');
         setFormData({ name: '', email: '', message: '' });
@@ -54,7 +49,6 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
         fallbackForm.method = "POST";
         fallbackForm.action = "https://formsubmit.co/absalew1234@gmail.com";
         fallbackForm.style.display = "none";
-
         const fields: Record<string, string> = {
           name: formData.name,
           email: formData.email,
@@ -63,7 +57,6 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
           _captcha: "false",
           _template: "table"
         };
-
         for (const [key, value] of Object.entries(fields)) {
           const input = document.createElement("input");
           input.type = "hidden";
@@ -71,10 +64,8 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
           input.value = value;
           fallbackForm.appendChild(input);
         }
-
         document.body.appendChild(fallbackForm);
         fallbackForm.submit();
-
         setStatus(lang === 'am' ? 'መልእክትዎ በደህንነት እየተላከ ነው...' : 'Submitting message securely...');
         setFormData({ name: '', email: '', message: '' });
       } catch (fallbackError) {
@@ -84,295 +75,234 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
     } finally {
       setIsSubmitting(false);
       if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
-      statusTimerRef.current = setTimeout(() => {
-        setStatus('');
-      }, 5000);
+      statusTimerRef.current = setTimeout(() => setStatus(''), 5000);
     }
   };
 
   return (
-    <div className="pt-32 pb-24 px-6 bg-church-cream dark:bg-slate-950 min-h-screen transition-colors duration-500">
-      <div className="max-w-7xl mx-auto">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
-          <span className="inline-block bg-church-gold/10 px-4 py-1 rounded-full text-church-gold font-sans font-bold tracking-[0.3em] uppercase text-xs mb-6">
+    <div className="relative flex min-h-screen flex-col bg-slate-50 px-6 pt-32 text-slate-900 transition-colors duration-500 dark:bg-slate-950 dark:text-slate-100">
+      <div className="mx-auto max-w-7xl">
+        {/* Masthead */}
+        <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-16">
+          <span className="v2-tag mb-4 inline-flex items-center gap-2">
+            <Code2 className="h-4 w-4 text-slate-900 dark:text-slate-100" />
             {t.devHub}
           </span>
-          <h1 className="text-4xl md:text-6xl font-serif font-bold text-church-blue dark:text-church-gold mb-4">
-            {t.devProfile}
-          </h1>
-          <p className="text-church-blue/60 dark:text-gray-400 max-w-2xl mx-auto font-sans font-light">
-            {t.devQuote}
-          </p>
+          <h1 className="text-4xl md:text-6xl font-serif font-bold text-slate-900 dark:text-slate-100">{t.devProfile}</h1>
+          <p className="mt-4 max-w-2xl mx-auto text-base text-slate-500 dark:text-slate-400">{t.devQuote}</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-3 gap-8 items-start">
-          {/* Profile 1: D/N ABSALEW BELAYNEH */}
-          <motion.div 
+          {/* Profile 1 — D/N ABSALEW BELAYNEH */}
+          <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 shadow-2xl shadow-church-blue/5 border border-church-gold/10 relative overflow-hidden group hover:shadow-church-gold/10 hover:shadow-2xl transition-all duration-500"
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white p-8 shadow-md transition-colors duration-500 hover:shadow-lg hover:shadow-church-blue/5 dark:border-slate-700/50 dark:bg-slate-900/90"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.06),transparent_70%)] pointer-events-none"></div>
-            <div className="absolute top-0 right-0 w-48 h-48 bg-church-gold/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl group-hover:scale-150 transition-all duration-700"></div>
-            <div className="absolute bottom-0 left-0 w-32 h-32 bg-church-blue/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl"></div>
-            <div className="absolute top-4 left-4 text-church-gold/5 text-6xl font-serif font-black select-none pointer-events-none">{"{"}</div>
-            <div className="absolute bottom-4 right-4 text-church-gold/5 text-6xl font-serif font-black select-none pointer-events-none">{"}"}</div>
-            
-            <div className="relative z-10">
-              <div className="flex flex-col items-center mb-6">
-                <div className="relative shrink-0 mb-4 group">
-                  <div className="w-32 h-32 rounded-3xl overflow-hidden border-4 border-church-gold shadow-2xl relative z-10 transition-transform duration-500 group-hover:scale-105">
-                    <img src="developer.jpg" alt="Developer" className="w-full h-full object-cover" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(212,175,55,0.08),transparent_70%)]" />
+            <div className="pointer-events-none absolute top-0 right-0 h-48 w-48 rounded-full bg-church-gold/8 blur-3xl transition-transform duration-700 group-hover:scale-150" />
+            <div className="relative z-10 space-y-6">
+              {/* Avatar */}
+              <div className="flex flex-col items-center">
+                <div className="relative shrink-0">
+                  <div className="h-28 w-28 overflow-hidden rounded-3xl border-4 border-church-gold shadow-2xl transition-transform duration-500 group-hover:scale-105">
+                    <img src="developer.jpg" alt="Developer" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
                   </div>
-                  <div className="absolute -bottom-3 -right-3 bg-gradient-to-br from-church-gold to-church-gold p-3 rounded-2xl shadow-lg z-20 group-hover:scale-110 transition-all duration-300">
-                    <Code2 className="w-5 h-5 text-white" />
+                  <div className="absolute -right-3 -top-3 rounded-2xl bg-gradient-to-br from-church-gold to-church-gold p-3 shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <Code2 className="h-5 w-5 text-white" />
                   </div>
-                  <div className="absolute -top-2 -left-2 w-8 h-8 bg-church-gold/10 rounded-full blur-sm"></div>
                 </div>
-                
-                <div className="text-center">
-                  <h2 className="text-2xl font-serif font-bold text-church-blue dark:text-white mb-1">{t.devTeam}</h2>
-                  <div className="flex items-center justify-center gap-2 mb-2">
-                    <span className="w-6 h-px bg-church-gold/40"></span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-church-gold"></span>
-                    <span className="w-6 h-px bg-church-gold/40"></span>
-                  </div>
-                  <p className="text-church-gold font-bold text-xs uppercase tracking-[0.25em]">{t.devRole}</p>
+                <h2 className="mt-5 font-serif text-xl font-bold text-slate-900 dark:text-white">{t.devTeam}</h2>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="h-px w-6 bg-church-gold/50" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-church-gold" />
+                  <span className="h-px w-6 bg-church-gold/50" />
                 </div>
+                <p className="mt-2 font-serif text-xs font-bold uppercase tracking-[0.25em] text-church-gold/80">{t.devRole}</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                <div className="bg-gradient-to-br from-church-blue/5 to-church-blue/10 dark:from-white/5 dark:to-white/10 p-4 rounded-2xl border border-church-gold/10 hover:border-church-gold/30 transition-all duration-300">
-                  <p className="text-[10px] uppercase font-bold text-gray-400 mb-1 tracking-widest">{t.devAge}</p>
-                  <p className="text-xl font-bold text-church-gold flex items-center gap-2">
-                    {t.devAgeValue}
-                  </p>
-                </div>
-                <div className="bg-gradient-to-br from-church-blue/5 to-church-blue/10 dark:from-white/5 dark:to-white/10 p-4 rounded-2xl border border-church-gold/10 hover:border-church-gold/30 transition-all duration-300">
-                  <p className="text-[10px] uppercase font-bold text-gray-400 mb-1 tracking-widest">{t.devExperience}</p>
-                  <p className="text-xl font-bold text-church-gold flex items-center gap-2">
-                    {t.devExpValue}
-                  </p>
-                </div>
+              {/* Stats */}
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { label: t.devAge, value: t.devAgeValue, bg: 'from-slate-100/80 via-slate-50 to-white' },
+                  { label: t.devExperience, value: t.devExpValue, bg: 'from-slate-100/80 via-slate-50 to-white' },
+                ].map((s, i) => (
+                  <div key={i} className={`rounded-2xl border border-slate-200/70 bg-gradient-to-br ${s.bg} p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700/50 dark:from-slate-800/60 dark:via-slate-700/40 dark:to-slate-600/20`}>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">{s.label}</p>
+                    <p className="mt-1 font-bold text-xl text-slate-800 dark:text-white">{s.value}</p>
+                  </div>
+                ))}
               </div>
 
-              <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-church-gold/10 via-church-gold/5 to-transparent dark:from-church-gold/10 dark:via-church-gold/5 border border-church-gold/20 hover:border-church-gold/40 transition-all duration-300">
+              {/* Updates card */}
+              <div className="rounded-2xl border border-church-gold/20 bg-gradient-to-r from-church-gold/10 via-church-gold/5 to-transparent p-4">
                 <div className="flex gap-3 items-center">
                   <div className="relative">
-                    <span className="w-3 h-3 rounded-full bg-church-gold block shadow-lg shadow-church-gold/30"></span>
-                    <span className="absolute inset-0 w-3 h-3 rounded-full bg-church-gold animate-ping opacity-30"></span>
+                    <span className="h-3 w-3 rounded-full bg-church-gold shadow-lg shadow-church-gold/30" />
+                    <span className="absolute inset-0 h-3 w-3 rounded-full bg-church-gold animate-ping opacity-25" />
                   </div>
                   <div className="space-y-0.5">
-                    <p className="font-serif font-black text-[11px] text-church-blue dark:text-white uppercase tracking-wider leading-snug">
-                      {lang === 'am' ? 'በየ7 ቀኑ ይዘት ይዘምናል' : 'Updates every 7 days'}
-                    </p>
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-church-gold">
-                      {lang === 'am' ? 'ዋስትና ንቁ ነው' : 'Guarantee Status: Active'}
-                    </p>
+                    <p className="font-serif text-[11px] font-black uppercase tracking-wider text-slate-900 dark:text-white">{lang === 'am' ? 'በየ7 ቀኑ ይዘት ይዘምናል' : 'Updates every 7 days'}</p>
+                    <p className="font-sans text-[9px] font-bold uppercase tracking-widest text-slate-900 dark:text-white/70">{lang === 'am' ? 'ዋስትና ንቁ ነው' : 'Guarantee Status: Active'}</p>
                   </div>
                 </div>
               </div>
 
+              {/* Tools */}
               <div>
-                <p className="text-[10px] uppercase font-bold text-gray-400 mb-3 tracking-widest">{t.devToolsTitle}</p>
-                <div className="flex flex-wrap gap-1.5">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">{t.devToolsTitle}</p>
+                <div className="flex flex-wrap gap-2">
                   {['React 18', 'TypeScript', 'Vite', 'Tailwind', 'Framer Motion', 'Lucide', 'D3.js', 'Recharts'].map((tool) => (
-                    <span key={tool} className="px-2.5 py-1 bg-church-gold/5 text-[10px] font-bold text-church-gold border border-church-gold/20 rounded-lg hover:bg-church-gold hover:text-white transition-all duration-300 cursor-default">
+                    <span key={tool} className="cursor-default rounded-lg border border-church-gold/20 bg-church-gold/5 px-3 py-1.5 text-[10px] font-bold text-slate-900 transition-all hover:bg-church-gold/15 hover:border-church-gold/40 dark:text-slate-300">
                       {tool}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2 pt-4 mt-4 border-t border-church-gold/10 text-xs text-church-blue/70 dark:text-gray-400">
-                <a href="mailto:absalew1234@gmail.com" className="flex items-center gap-2 hover:text-church-gold transition-colors group">
-                  <Mail className="w-3.5 h-3.5 text-church-gold group-hover:scale-110 transition-transform" />
-                  absalew1234@gmail.com
+              {/* Contacts */}
+              <div className="space-y-3 border-t border-slate-200/60 pt-6 dark:border-slate-700/40">
+                <a href="mailto:absalew1234@gmail.com" className="group flex items-center gap-3 text-slate-500 transition-all hover:text-slate-900 hover:translate-x-1">
+                  <Mail className="h-3.5 w-3.5 text-church-gold transition-transform group-hover:scale-110" />
+                  <span className="font-sans text-xs">absalew1234@gmail.com</span>
                 </a>
-                <div className="flex items-center gap-2 group">
-                  <Phone className="w-3.5 h-3.5 text-church-gold group-hover:scale-110 transition-transform" />
-                  {t.devPhone}
+                <div className="group flex items-center gap-3 text-slate-500 transition-all hover:text-slate-900">
+                  <Phone className="h-3.5 w-3.5 text-church-gold transition-transform group-hover:scale-110" />
+                  <span className="font-sans text-xs">{t.devPhone}</span>
                 </div>
-                <a href="https://www.instagram.com/pablo_11_2001/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-church-gold transition-colors group">
-                  <Instagram className="w-3.5 h-3.5 text-church-gold group-hover:scale-110 transition-transform" />
-                  Instagram
+                <a href="https://www.instagram.com/pablo_11_2001/" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 text-slate-500 transition-all hover:text-slate-900 hover:translate-x-1">
+                  <Instagram className="h-3.5 w-3.5 text-church-gold transition-transform group-hover:scale-110" />
+                  <span className="font-sans text-xs">Instagram</span>
                 </a>
               </div>
             </div>
           </motion.div>
 
-          {/* Profile 2: SEMERGETA BELAYNEH */}
-          <motion.div 
+          {/* Profile 2 — SEMERGETA BELAYNEH (En layout: two profiles + form) */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
-            className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 shadow-2xl shadow-church-blue/5 border border-church-gold/10 relative overflow-hidden group hover:shadow-church-gold/10 hover:shadow-2xl transition-all duration-500"
+            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white p-8 shadow-md transition-colors duration-500 hover:shadow-lg hover:shadow-church-blue/5 dark:border-slate-700/50 dark:bg-slate-900/90"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(212,175,55,0.06),transparent_70%)] pointer-events-none"></div>
-            <div className="absolute top-0 left-0 w-48 h-48 bg-church-gold/5 rounded-full -translate-y-1/2 -translate-x-1/2 blur-3xl group-hover:scale-150 transition-all duration-700"></div>
-            <div className="absolute bottom-0 right-0 w-32 h-32 bg-church-gold/5 rounded-full translate-y-1/2 translate-x-1/2 blur-2xl"></div>
-            <div className="absolute top-4 right-4 text-church-gold/5 text-6xl font-serif font-black select-none pointer-events-none">&lt;/&gt;</div>
-            <div className="absolute bottom-4 left-4 text-church-gold/5 text-6xl font-serif font-black select-none pointer-events-none">&lt;/&gt;</div>
-            
-            <div className="relative z-10">
-              <div className="flex flex-col items-center mb-6">
-                <div className="relative shrink-0 mb-4 group">
-                  <div className="w-32 h-32 rounded-3xl overflow-hidden border-4 border-church-gold shadow-2xl relative z-10 bg-gradient-to-br from-church-gold/10 to-church-gold/10 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
-                    <span className="text-5xl font-serif font-bold text-church-gold">S</span>
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(212,175,55,0.08),transparent_70%)]" />
+            <div className="relative z-10 space-y-6">
+              <div className="flex flex-col items-center">
+                <div className="relative shrink-0">
+                  <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border-4 border-church-gold bg-gradient-to-br from-church-gold/20 to-church-gold/15 shadow-2xl transition-transform duration-500 group-hover:scale-105">
+                    <span className="font-serif text-5xl font-bold text-church-gold">S</span>
                   </div>
-                  <div className="absolute -bottom-3 -right-3 bg-gradient-to-br from-church-gold to-church-gold p-3 rounded-2xl shadow-lg z-20 group-hover:scale-110 transition-all duration-300">
-                    <Code2 className="w-5 h-5 text-white" />
+                  <div className="absolute -right-3 -top-3 rounded-2xl bg-gradient-to-br from-church-gold to-church-gold p-3 shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <Code2 className="h-5 w-5 text-white" />
                   </div>
-                  <div className="absolute -top-2 -right-2 w-8 h-8 bg-church-gold/10 rounded-full blur-sm"></div>
                 </div>
-                
-                <div className="text-center">
-                  <h2 className="text-2xl font-serif font-bold text-church-blue dark:text-white mb-1">
-                    {lang === 'am' ? 'D/N ሰመርጌታ በላይነህ' : 'D/N SEMERGETA BELAYNEH'}
-                  </h2>
-                  <div className="flex items-center justify-center gap-2 mb-2">
-                    <span className="w-6 h-px bg-church-gold/40"></span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-church-gold"></span>
-                    <span className="w-6 h-px bg-church-gold/40"></span>
-                  </div>
-                  <p className="text-church-gold font-bold text-xs uppercase tracking-[0.25em]">
-                    {lang === 'am' ? 'የድረ-ገጽ ዲዛይነር' : 'Web UI Designer'}
-                  </p>
+                <h2 className="mt-5 font-serif text-xl font-bold text-slate-900 dark:text-white">
+                  {lang === 'am' ? 'D/N ሰመርጌታ በላይነህ' : 'D/N SEMERGETA BELAYNEH'}
+                </h2>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="h-px w-6 bg-church-gold/50" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-church-gold" />
+                  <span className="h-px w-6 bg-church-gold/50" />
                 </div>
+                <p className="mt-2 font-serif text-xs font-bold uppercase tracking-[0.25em] text-church-gold/80">{lang === 'am' ? 'የድረ-ገጽ ዲዛይነር' : 'Web UI Designer'}</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                <div className="bg-gradient-to-br from-church-blue/5 to-church-blue/10 dark:from-white/5 dark:to-white/10 p-4 rounded-2xl border border-church-gold/10 hover:border-church-gold/30 transition-all duration-300">
-                  <p className="text-[10px] uppercase font-bold text-gray-400 mb-1 tracking-widest">{t.devAge}</p>
-                  <p className="text-xl font-bold text-church-gold flex items-center gap-2">
-                    19 Years
-                  </p>
-                </div>
-                <div className="bg-gradient-to-br from-church-blue/5 to-church-blue/10 dark:from-white/5 dark:to-white/10 p-4 rounded-2xl border border-church-gold/10 hover:border-church-gold/30 transition-all duration-300">
-                  <p className="text-[10px] uppercase font-bold text-gray-400 mb-1 tracking-widest">{t.devExperience}</p>
-                  <p className="text-xl font-bold text-church-gold flex items-center gap-2">
-                    2+ Years
-                  </p>
-                </div>
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { label: t.devAge, value: '19 Years' },
+                  { label: t.devExperience, value: '2+ Years' },
+                ].map((s, i) => (
+                  <div key={i} className="rounded-2xl border border-slate-200/70 bg-gradient-to-br from-slate-100/80 via-slate-50 to-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700/50 dark:from-slate-800/60 dark:via-slate-700/40 dark:to-slate-600/20">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">{s.label}</p>
+                    <p className="mt-1 font-bold text-xl text-slate-800 dark:text-white">{s.value}</p>
+                  </div>
+                ))}
               </div>
 
-              <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-transparent via-church-gold/5 to-church-gold/10 dark:from-transparent dark:via-church-gold/5 border border-church-gold/20 hover:border-church-gold/40 transition-all duration-300">
+              <div className="rounded-2xl border border-church-gold/20 bg-gradient-to-r from-transparent via-church-gold/5 to-church-gold/10 p-4">
                 <div className="flex gap-3 items-center">
                   <div className="relative">
-                    <span className="w-3 h-3 rounded-full bg-church-gold block shadow-lg shadow-church-gold/30"></span>
-                    <span className="absolute inset-0 w-3 h-3 rounded-full bg-church-gold animate-ping opacity-30"></span>
+                    <span className="h-3 w-3 rounded-full bg-church-gold shadow-lg shadow-church-gold/30" />
+                    <span className="absolute inset-0 h-3 w-3 rounded-full bg-church-gold animate-ping opacity-25" />
                   </div>
                   <div className="space-y-0.5">
-                    <p className="font-serif font-black text-[11px] text-church-blue dark:text-white uppercase tracking-wider leading-snug">
-                      {lang === 'am' ? 'በየ7 ቀኑ ይዘት ይዘምናል' : 'Updates every 7 days'}
-                    </p>
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-church-gold">
-                      {lang === 'am' ? 'ዋስትና ንቁ ነው' : 'Guarantee Status: Active'}
-                    </p>
+                    <p className="font-serif text-[11px] font-black uppercase tracking-wider text-slate-900 dark:text-white">{lang === 'am' ? 'በየ7 ቀኑ ይዘት ይዘምናል' : 'Updates every 7 days'}</p>
+                    <p className="font-sans text-[9px] font-bold uppercase tracking-widest text-slate-900 dark:text-white/70">{lang === 'am' ? 'ዋስትና ንቁ ነው' : 'Guarantee Status: Active'}</p>
                   </div>
                 </div>
               </div>
 
               <div>
-                <p className="text-[10px] uppercase font-bold text-gray-400 mb-3 tracking-widest">{t.devToolsTitle}</p>
-                <div className="flex flex-wrap gap-1.5">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">{t.devToolsTitle}</p>
+                <div className="flex flex-wrap gap-2">
                   {['front end developer', 'webui desiner', 'informationgather'].map((tool) => (
-                    <span key={tool} className="px-2.5 py-1 bg-church-gold/5 text-[10px] font-bold text-church-gold border border-church-gold/20 rounded-lg hover:bg-church-gold hover:text-white transition-all duration-300 cursor-default">
+                    <span key={tool} className="cursor-default rounded-lg border border-church-gold/20 bg-church-gold/5 px-3 py-1.5 text-[10px] font-bold text-slate-900 transition-all hover:bg-church-gold/15 hover:border-church-gold/40 dark:text-slate-300">
                       {tool.toLowerCase()}
                     </span>
                   ))}
                 </div>
               </div>
-
-              <div className="flex flex-col gap-2 pt-4 mt-4 border-t border-church-gold/10 text-xs text-church-blue/70 dark:text-gray-400">
-                <a href="mailto:absalew1234@gmail.com" className="flex items-center gap-2 hover:text-church-gold transition-colors group">
-                  <Mail className="w-3.5 h-3.5 text-church-gold group-hover:scale-110 transition-transform" />
-                  absalew1234@gmail.com
-                </a>
-                <div className="flex items-center gap-2 group">
-                  <Phone className="w-3.5 h-3.5 text-church-gold group-hover:scale-110 transition-transform" />
-                  {t.devPhone}
-                </div>
-                <a href="https://www.instagram.com/pablo_11_2001/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-church-gold transition-colors group">
-                  <Instagram className="w-3.5 h-3.5 text-church-gold group-hover:scale-110 transition-transform" />
-                  Instagram
-                </a>
-              </div>
             </div>
           </motion.div>
 
-          {/* Message Form */}
-          <motion.div 
+          {/* Message form */}
+          <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            className="bg-church-blue dark:bg-black rounded-[2.5rem] p-8 shadow-2xl relative overflow-hidden"
+            transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden rounded-[2rem] border border-church-gold/25 bg-gradient-to-br from-slate-50 to-slate-100 p-8 shadow-2xl transition-colors duration-500 dark:from-slate-900/90 dark:to-slate-800/90"
           >
-            <div className="absolute -top-12 -left-12 w-64 h-64 bg-church-gold/10 rounded-full blur-3xl"></div>
-            
-            <div className="relative z-10 h-full flex flex-col">
-              <div className="mb-6">
-                <h3 className="text-xl font-serif font-bold text-church-gold mb-1">{t.sendMessage}</h3>
-                <p className="text-white/60 text-xs font-light">{t.devQuote}</p>
+            <div className="pointer-events-none absolute top-0 left-0 h-48 w-64 rounded-full bg-church-gold/10 blur-3xl transition-transform duration-700 group-hover:scale-150" />
+            <div className="relative z-10 space-y-4">
+              <div className="space-y-1.5">
+                <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">{t.sendMessage}</h3>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{t.devQuote}</p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4 flex-1">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-church-gold uppercase tracking-[0.2em] ml-1">{t.name}</label>
-                  <input 
-                    type="text" 
-                    required
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t.name}</label>
+                  <input
+                    type="text" required
                     value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white focus:border-church-gold/50 outline-none transition-all font-sans text-sm" 
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder={t.name}
+                    className="w-full rounded-xl border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm transition-all focus:border-church-gold/50 focus:shadow-[0_0_0_3px_rgba(207,181,59,0.15)] dark:border-slate-700/50 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-church-gold uppercase tracking-[0.2em] ml-1">{t.email}</label>
-                  <input 
-                    type="email" 
-                    required
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t.email}</label>
+                  <input
+                    type="email" required
                     value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white focus:border-church-gold/50 outline-none transition-all font-sans text-sm" 
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder={t.email}
+                    className="w-full rounded-xl border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm transition-all focus:border-church-gold/50 focus:shadow-[0_0_0_3px_rgba(207,181,59,0.15)] dark:border-slate-700/50 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-church-gold uppercase tracking-[0.2em] ml-1">{t.message}</label>
-                  <textarea 
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t.message}</label>
+                  <textarea
                     required
                     value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={5}
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white focus:border-church-gold/50 outline-none transition-all font-sans resize-none text-sm" 
                     placeholder={t.messagePlaceholder}
-                  ></textarea>
+                    className="w-full resize-none rounded-xl border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm transition-all focus:border-church-gold/50 focus:shadow-[0_0_0_3px_rgba(207,181,59,0.15)] dark:border-slate-700/50 dark:bg-slate-800 dark:text-white"
+                  />
                 </div>
-                
-                <button 
+                <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-church-gold text-white font-black py-4 rounded-2xl shadow-xl shadow-church-gold/20 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 transition-all flex items-center justify-center gap-3 group"
+                  className="group w-full cursor-pointer rounded-xl bg-slate-900 px-6 py-3.5 font-serif font-bold text-white transition-all hover:scale-[1.02] hover:shadow-lg active:scale-[0.98] disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900"
                 >
                   <span className="uppercase tracking-[0.2em] text-xs">
                     {isSubmitting ? (lang === 'am' ? 'በመላክ ላይ...' : 'Sending...') : t.sendApplication}
                   </span>
-                  <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </button>
-
                 {status && (
-                  <motion.p 
-                    initial={{ opacity: 0 }} 
-                    animate={{ opacity: 1 }} 
-                    className="text-church-gold text-center text-xs font-sans italic pt-2"
-                  >
+                  <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-xs italic text-slate-900 dark:text-slate-100">
                     {status}
                   </motion.p>
                 )}
