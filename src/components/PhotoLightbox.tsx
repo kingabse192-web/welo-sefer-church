@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Maximize, Minimize } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react';
 import { Language, translations } from '../translations';
 import { Photo } from '../galleryPhotos';
 
@@ -27,26 +27,26 @@ const PhotoLightbox: React.FC<PhotoLightboxProps> = ({ photos, index, lang, onCl
   const pinchRef = useRef<{ base: number; zoom: number } | null>(null);
   const lastTapRef = useRef(0);
 
-  const applyTransform = () => {
+  const applyTransform = useCallback(() => {
     const img = imgRef.current;
     if (!img) return;
     const { x, y } = panRef.current;
     img.style.transform = zoomRef.current === 1
       ? 'translate(0, 0) scale(1)'
       : `translate(${x}px, ${y}px) scale(${zoomRef.current})`;
-  };
+  }, []);
 
-  const resetTransform = () => {
+  const resetTransform = useCallback(() => {
     zoomRef.current = 1;
     panRef.current = { x: 0, y: 0 };
     applyTransform();
-  };
+  }, [applyTransform]);
 
   useEffect(() => {
     resetTransform();
     swipeRef.current = null;
     pinchRef.current = null;
-  }, [index]);
+  }, [index, resetTransform]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -168,38 +168,40 @@ const PhotoLightbox: React.FC<PhotoLightboxProps> = ({ photos, index, lang, onCl
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.1 }}
+      transition={{ duration: 0.12 }}
       role="dialog"
       aria-modal="true"
       aria-label={photo.title}
     >
+      {/* Backdrop — blurred gradient */}
       <button
-        className="absolute inset-0 bg-black/92 backdrop-blur-sm cursor-zoom-out"
+        className="absolute inset-0 bg-slate-950/90 backdrop-blur-xl cursor-zoom-out transition-colors duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-slate-500/40"
         onClick={onClose}
         aria-label="Close"
         tabIndex={-1}
       />
 
+      {/* Figure */}
       <motion.figure
         ref={figureRef}
         key={index}
-        initial={{ opacity: 0, scale: 0.98 }}
+        initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.985 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="relative z-10 flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-church-gold/20 bg-white dark:bg-church-nightCard shadow-2xl"
+        exit={{ opacity: 0, scale: 0.98 }}
+        transition={{ duration: 0.24, ease: 'easeOut' }}
+        className="relative z-10 flex max-h-full w-full max-w-[92vw] flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900/95 shadow-2xl md:max-w-[80vw]"
       >
+        {/* Viewport area with lqip + image */}
         <div
-          className="relative flex touch-pan-y select-none items-center justify-center bg-black/60 p-3 md:p-5"
-          style={
-            photo.lqip
-              ? { backgroundImage: `url(${photo.lqip})`, backgroundSize: 'cover', backgroundPosition: 'center' }
-              : undefined
-          }
+          className="relative flex h-[72vh] max-h-[520px] touch-pan-y select-none items-center justify-center overflow-hidden"
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchEnd}
         >
+          {photo.lqip && (
+            <div className="absolute inset-0 z-[1] bg-cover bg-center opacity-[0.25] blur-[12px]" style={{ backgroundImage: `url(${photo.lqip})` }} />
+          )}
           <img
             ref={imgRef}
             src={photo.url}
@@ -208,65 +210,63 @@ const PhotoLightbox: React.FC<PhotoLightboxProps> = ({ photos, index, lang, onCl
             height={photo.height}
             decoding="async"
             draggable={false}
-            className="max-h-[62vh] w-auto max-w-full rounded-lg object-contain will-change-transform"
+            className="relative z-2 max-h-full w-auto max-w-full rounded-2xl object-contain shadow-2xl will-change-transform"
             style={{ transformOrigin: 'center' }}
             referrerPolicy="no-referrer"
           />
 
-          <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 font-sans text-[11px] font-medium text-white/85 tabular-nums backdrop-blur-sm">
-            {String(index + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
-          </span>
+          {/* Top-center controls */}
+          <div className="absolute top-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
+            <span className="rounded-full border border-white/15 bg-slate-900/60 px-4 py-1.5 font-sans text-[11px] font-medium text-white/90 tabular-nums shadow-lg backdrop-blur-md">
+              {String(index + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
+            </span>
+          </div>
 
-          <button
-            ref={closeRef}
-            onClick={onClose}
-            aria-label={lang === 'am' ? 'ዝጋ' : 'Close'}
-            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-church-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-church-gold"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          <button
-            onClick={toggleFullscreen}
-            aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-            className="absolute right-16 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-church-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-church-gold"
-          >
-            {fullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
-          </button>
-
+          {/* Prev/Next */}
           {index > 0 && (
             <button
               onClick={() => onIndexChange((index - 1 + photos.length) % photos.length)}
               aria-label="Previous photo"
-              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-church-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-church-gold"
+              className="absolute top-1/2 left-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/70 text-white transition-all duration-300 hover:scale-105 hover:border-church-gold"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
           )}
           {index < photos.length - 1 && (
             <button
               onClick={() => onIndexChange((index + 1) % photos.length)}
               aria-label="Next photo"
-              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-church-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-church-gold"
+              className="absolute top-1/2 right-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/70 text-white transition-all duration-300 hover:scale-105 hover:border-church-gold"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="h-5 w-5" />
             </button>
           )}
         </div>
 
-        <figcaption className="p-5 md:p-7 overflow-y-auto">
+        {/* Caption */}
+        <figcaption className="relative z-10 shrink-0 space-y-4 border-t border-white/10 bg-transparent px-7 py-5 md:px-8">
           <div className="flex items-center justify-between gap-4">
-            <span className="text-church-gold font-sans font-bold tracking-[0.3em] uppercase text-[11px]">
-              {t.tag}
-            </span>
+            <span className="v2-tag text-white/80">{t.tag}</span>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={toggleFullscreen}
+                aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+                className="rounded-full border border-white/15 bg-slate-900/70 p-2.5 text-white transition-all hover:border-church-gold hover:bg-church-gold"
+              >
+                {fullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+              </button>
+              <button
+                ref={closeRef}
+                onClick={onClose}
+                aria-label="Close"
+                className="rounded-full border border-white/15 bg-slate-900/70 p-2.5 text-white transition-all hover:border-church-gold hover:bg-church-gold"
+              >
+                <X className="h-4.5 w-4.5" />
+              </button>
+            </div>
           </div>
-          <h3 className="mt-3 font-serif font-bold text-xl md:text-2xl text-church-blue dark:text-church-gold leading-snug">
-            {photo.title}
-          </h3>
-          <div className="mt-3 mb-4 h-px w-12 bg-church-gold" />
-          <p className="text-gray-600 dark:text-gray-300 font-sans leading-relaxed text-sm md:text-base">
-            {photo.description}
-          </p>
+          <h3 className="font-serif text-lg font-bold text-white md:text-xl">{photo.title}</h3>
+          <p className="max-h-40 overflow-y-auto font-sans text-sm leading-relaxed text-slate-300 md:text-base">{photo.description}</p>
         </figcaption>
       </motion.figure>
     </motion.div>
