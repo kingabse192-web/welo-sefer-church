@@ -33,19 +33,22 @@ const PremiumButton: React.FC<PremiumButtonProps> = ({
   title,
 }) => {
   const base =
-    'group relative inline-flex items-center justify-center gap-2 overflow-hidden font-bold uppercase tracking-[0.15em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-church-gold focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 disabled:opacity-50 disabled:pointer-events-none ' +
+    'group relative inline-flex items-center justify-center gap-2 overflow-hidden font-bold uppercase tracking-[0.13em] leading-none transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-church-gold focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 disabled:opacity-50 disabled:pointer-events-none ' +
     (shape === 'pill' ? 'rounded-full ' : 'rounded-2xl ') +
     (fullWidth ? 'w-full ' : '') +
     (variant === 'primary'
-      ? 'px-7 py-3.5 text-[11px] text-church-blue bg-church-gold shadow-lg shadow-church-gold/25 hover:shadow-church-gold/40 '
+      ? 'px-7 py-3.5 text-[11px] text-church-blue bg-church-gold ' +
+        (disabled ? '' : 'hover:bg-church-gold/90 hover:shadow-[0_0_0_0_rgba(207,181,59,0.5),0_0_12px_-2px_rgba(207,181,59,0.5)]') +
+        ' [box-shadow:0_4px_14px_-4px_rgba(0,35,102,0.35)]'
       : variant === 'ghost'
-      ? 'px-7 py-3.5 text-[11px] text-church-gold border border-church-gold/50 hover:text-church-blue '
-      : 'px-7 py-3.5 text-[11px] text-white border border-white/25 hover:text-church-gold ');
+      ? 'px-7 py-3.5 text-[11px] text-church-gold border border-church-gold/70 bg-transparent hover:bg-church-gold hover:text-white ' +
+        (disabled ? '' : 'hover:shadow-gold-soft')
+      : 'px-7 py-3.5 text-[11px] text-church-blue border border-white/30 bg-white/10 dark:bg-white/5 hover:bg-white/20 hover:text-church-gold dark:hover:text-white ');
 
   const motionProps = {
-    whileHover: disabled ? undefined : { y: -2 },
-    whileTap: disabled ? undefined : { scale: 0.98 },
-    transition: { type: 'spring' as const, stiffness: 400, damping: 28 },
+    whileHover: disabled ? undefined : { y: -1, scale: 1.005 },
+    whileTap: disabled ? undefined : { scale: 0.99 },
+    transition: { type: 'spring' as const, stiffness: 380, damping: 26 },
   };
 
   const inner = (
@@ -61,7 +64,7 @@ const PremiumButton: React.FC<PremiumButtonProps> = ({
       )}
       {variant === 'primary' && (
         <span
-          className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+          className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
           aria-hidden="true"
         />
       )}
