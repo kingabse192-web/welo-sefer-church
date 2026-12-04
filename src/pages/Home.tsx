@@ -2,9 +2,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Language, translations } from '../translations';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Cross } from 'lucide-react';
 import WelcomeHero from '../components/WelcomeHero';
-import SlideIn from '../components/SlideIn';
+import OrnamentDividerBig from '../components/OrnamentDividerBig';
 
 interface HomeProps {
   lang: Language;
@@ -22,100 +22,97 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
     { label: t.nav.donation, to: '/contact' },
   ];
 
-  const intro = t.footer.desc;
-  const [first, ...rest] = intro.split(' ');
-  const word = lang === 'am' ? 'ወሎ ሰፈር' : 'Welo Sefer';
-
   return (
     <div>
       <WelcomeHero lang={lang} />
 
-      {/* Website introduction */}
-      <section className="relative py-24 md:py-32 px-6 bg-church-cream dark:bg-church-night overflow-hidden transition-colors duration-500">
-        {/* Watermarks in separate corner zones — no layer overlaps another */}
+      <section className="relative py-24 md:py-32 bg-church-cream dark:bg-slate-950 overflow-hidden transition-colors duration-500">
+        {/* Hero wordmarks (soft) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
-          {/* Top-right: outlined wordmark, bleeds off the corner */}
-          <span
-            className="absolute right-0 top-[6%] font-serif font-black italic text-[11vw] leading-none whitespace-nowrap"
-            style={{
-              color: 'rgba(207,181,59,0.04)',
-              WebkitTextStroke: '1.5px rgba(207,181,59,0.30)',
-              transform: 'translateX(26%) rotate(5deg)',
-            }}
-          >
-            {word}
+          <span className="absolute right-[4%] top-[4%] font-serif font-black italic text-[9vw] md:text-[11vw] leading-none whitespace-nowrap select-none text-gold-deep/12 opacity-0 animate-[v2-pulse_7s_ease_infinite]">
+            {lang === 'am' ? 'ወሎ ሰፈር' : 'Welo Sefer'}
           </span>
-          {/* Bottom-left: filled wordmark, bleeds off the opposite corner */}
-          <span
-            className="absolute left-0 bottom-[6%] font-serif font-black uppercase text-[12vw] leading-none whitespace-nowrap text-[rgba(0,35,102,0.05)] dark:text-[rgba(255,255,255,0.045)]"
-            style={{ transform: 'translateX(-24%) rotate(-5deg)' }}
-          >
-            {word}
+          <span className="absolute left-[3%] bottom-[4%] font-serif font-black uppercase text-[10vw] md:text-[13vw] leading-none whitespace-nowrap select-none text-slate-200/5 dark:text-slate-500/8">
+            {lang === 'am' ? 'ወሎ ሰፈር' : 'Welo Sefer'}
           </span>
-          {/* Top-left: cross in the free zone */}
-          <svg
-            className="absolute left-[5%] top-[12%] w-[8vw] max-w-[90px]"
-            viewBox="0 0 300 480"
-            style={{ transform: 'rotate(-6deg)', opacity: 0.07 }}
-          >
-            <rect x="125" y="0" width="50" height="480" fill="#CFB53B" />
-            <rect x="40" y="130" width="220" height="50" fill="#CFB53B" />
-          </svg>
         </div>
 
-        <div className="relative max-w-7xl mx-auto grid md:grid-cols-12 gap-10 md:gap-12 items-start">
-          <SlideIn direction="left" className="md:col-span-7">
-            <motion.span
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="block w-10 h-px bg-church-gold mb-8 origin-left"
-            />
-            <p className="font-serif text-xl sm:text-2xl md:text-3xl leading-[1.5] text-church-blue dark:text-gray-200">
-              <span className="float-left mr-3 mt-1 font-serif font-black text-5xl md:text-6xl leading-[0.8] text-church-gold">
-                {first}
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-12 md:gap-16 items-start">
+          {/* Left: Editorials */}
+          <div className="md:col-span-7 space-y-8">
+            {/* Tag */}
+            <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+              <span className="v2-tag inline-flex items-center gap-2 text-gold-deep">
+                <Cross className="h-4 w-4 text-church-gold" />
+                {lang === 'am' ? 'የብሔር ታሪክ' : 'Church History'}
               </span>
-              {rest.join(' ')}
-            </p>
-            <div className="mt-8 flex items-center gap-4">
-              <img
-                src="logo.png"
-                alt="Welo Sefer St. Maryam"
-                loading="lazy"
-                className="w-11 h-11 object-contain"
-              />
-              <span className="h-px flex-1 max-w-[120px] bg-church-gold/30" />
-            </div>
-          </SlideIn>
+            </motion.div>
 
-          <SlideIn direction="right" delay={0.15} className="md:col-span-5">
-            <nav className="md:pl-8 md:border-l md:border-church-gold/20" aria-label="Quick Links">
-            <span className="block text-gold-deep font-sans font-bold tracking-[0.3em] uppercase text-xs">
-              {t.footer.quickLinks}
-            </span>
-            <ul className="mt-6 space-y-0">
-              {links.map((link, i) => (
-                <motion.li
-                  key={link.label}
-                  initial={{ opacity: 0, x: -18 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.3 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <Link
-                    to={link.to}
-                    className="group flex items-center justify-between py-3.5 border-b border-church-gold/15 text-church-blue dark:text-gray-200 hover:text-church-gold hover:pl-2 transition-all duration-300 focus-visible:outline-none focus-visible:text-church-gold"
+            {/* Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="v2-heading text-4xl font-bold text-slate-900 leading-[1.12] md:text-5xl lg:text-[3.2rem] dark:text-slate-100"
+            >
+              {lang === 'am' ? 'የኢትዮጵያ ኦርቶዶክስ ቤተክርስቲያናችን' : 'Our Ethiopian Orthodox Church'}
+            </motion.h1>
+
+            {/* Lead */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="v2-lead text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed md:text-lg"
+            >
+              {t.footer.desc}
+            </motion.p>
+
+            {/* Logo + divider */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-4"
+            >
+              <img src="logo.png" alt="Welo Sefer St. Maryam" loading="lazy" className="h-11 w-11 object-contain" />
+              <span className="h-px flex-1 max-w-[160px] bg-church-gold/40" />
+            </motion.div>
+          </div>
+
+          {/* Right: Quick Links */}
+          <motion.div
+            initial={{ opacity: 0, x: 26 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-5 self-stretch"
+          >
+            <span className="v2-tag mb-6 block">{t.footer.quickLinks}</span>
+            <nav className="md:pl-10 md:border-l md:border-church-gold/25" aria-label="Quick Links">
+              <ul className="space-y-1">
+                {links.map((link, i) => (
+                  <motion.li
+                    key={link.label}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: 0.35 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+                    className="border-b border-slate-200/70 dark:border-slate-700/50"
                   >
-                    <span className="font-serif text-base md:text-lg">{link.label}</span>
-                    <ArrowUpRight className="w-4 h-4 text-church-gold/50 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-church-gold" />
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
+                    <Link
+                      to={link.to}
+                      className="group flex items-center justify-between py-4 text-slate-700 transition-all duration-300 hover:text-slate-900 hover:pl-3 dark:text-slate-300 dark:hover:text-slate-100 focus-visible:outline-none focus-visible:text-church-gold"
+                    >
+                      <span className="font-serif text-base md:text-lg">{link.label}</span>
+                      <ArrowUpRight className="h-5 w-5 text-church-gold/50 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-church-gold" />
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
             </nav>
-          </SlideIn>
+          </motion.div>
         </div>
+
+        <OrnamentDividerBig className="mt-16 text-slate-200/40 dark:text-slate-800/60" />
       </section>
     </div>
   );
