@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar as CalendarIcon, Clock, Users, ShieldCheck, Filter, X, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { Calendar as CalendarIcon, Clock, Users, ShieldCheck, Filter, X, ChevronLeft, ChevronRight, Search, Sparkles, MapPin } from 'lucide-react';
 
 import { Language, translations } from '../translations';
 import SectionHeader from './SectionHeader';
-import NextFeastSpotlight from './NextFeastSpotlight';
 
 interface EventItem {
   title: string;
@@ -30,7 +29,7 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
   const [dateSearch, setDateSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
-  const eventsPerPage = 8;
+  const eventsPerPage = 9;
 
   // Metadata mapping for the simplified translated list
   const eventMetadata = [
@@ -76,46 +75,57 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
   const handleFilterChange = (filterType: 'type' | 'category', value: string) => {
     if (filterType === 'type') setTypeFilter(value);
     else setCategoryFilter(value);
-    setCurrentPage(1); // Reset to first page on filter change
+    setCurrentPage(1);
   };
 
-  const featuredFeast = translatedEvents.find(e => e.category === 'Major Feast') || translatedEvents[0];
+  // Tasteful tilt on card hover
+  const tilt = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { clientX, clientY, currentTarget } = e;
+    const rect = currentTarget.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width - 0.5) * 6;
+    const y = ((clientY - rect.top) / rect.height - 0.5) * -6;
+    currentTarget.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) scale3d(1.015, 1.015, 1.015)`;
+  };
+  const tiltReset = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = e.currentTarget as HTMLDivElement;
+    el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+  };
+
+  // Spotlights (featuring a Major Feast when available — tasteful, content-first)
+  const featuredFeast = filteredEvents.find(e => e.category === 'Major Feast') || translatedEvents[0];
 
   return (
-    <section id="events" className="py-24 bg-church-blue dark:bg-church-nightDeep text-white overflow-hidden transition-colors duration-500">
-      <div className="max-w-7xl mx-auto px-6 relative">
-        {/* Background Decorative Element */}
-        <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[600px] h-[600px] bg-church-gold/5 dark:bg-church-gold/10 rounded-full blur-3xl transition-colors"></div>
+    <section id="events" className="overflow-hidden bg-[#060d1d] text-white transition-colors duration-500">
+      <div className="relative max-w-7xl px-6 sm:px-8">
+        {/* Background glow */}
+        <div className="pointer-events-none absolute -top-40 right-[-15%] h-[560px] w-[560px] rounded-full bg-church-gold/[0.07] blur-3xl transition-colors" />
+        {/* Faint dot pattern backdrop */}
+        <div className="v2-dots pointer-events-none absolute inset-0 transition-colors duration-500" />
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-          <SectionHeader
-            tone="light"
-            title={t.title}
-            lead={t.subtitle}
-            className="flex-1"
-          />
-
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+        {/* Header */}
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
+          <SectionHeader tone="light" title={t.title} lead={t.subtitle} className="flex-1" />
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-wrap gap-4 z-10"
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-3 z-10"
           >
-            {/* Type Filter */}
-            <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-widest font-bold opacity-50 flex items-center gap-1">
-                <Filter className="w-3 h-3" /> {t.filterType}
+            {/* Type filter — pill */}
+            <div className="flex flex-col gap-1.5">
+              <label className="flex items-center gap-1 font-sans text-[10px] font-bold uppercase tracking-widest opacity-50">
+                <Filter className="h-3 w-3" /> {t.filterType}
               </label>
-              <div className="flex bg-white/5 rounded-lg p-1 border border-white/10">
-                {types.map(type => (
+              <div className="flex rounded-full border border-white/10 bg-white/5 p-1 backdrop-blur-md">
+                {types.map((type) => (
                   <button
                     key={type}
                     onClick={() => handleFilterChange('type', type)}
-                    className={`px-4 py-1.5 rounded-md text-xs font-sans transition-all ${
-                      typeFilter === type 
-                        ? 'bg-church-gold text-white shadow-lg' 
-                        : 'hover:bg-white/5 text-white/60'
+                    className={`cursor-pointer rounded-full px-4 py-1.5 font-sans text-xs transition-all ${
+                      typeFilter === type
+                        ? 'bg-church-gold font-semibold text-white shadow-md shadow-church-gold/30'
+                        : 'font-medium text-white/60 hover:bg-white/8 hover:text-white'
                     }`}
                   >
                     {type === 'All' ? t.all : type === 'Spiritual' ? t.spiritual : t.community}
@@ -124,115 +134,152 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
               </div>
             </div>
 
-            {/* Date Search */}
-            <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-widest font-bold opacity-50 flex items-center gap-1">
-                <Search className="w-3 h-3" /> {t.dateSearch}
+            {/* Category filter — modern select */}
+            <div className="flex flex-col gap-1.5">
+              <label className="flex items-center gap-1 font-sans text-[10px] font-bold uppercase tracking-widest opacity-50">
+                <Filter className="h-3 w-3" /> {t.category}
               </label>
+              <div className="relative">
+                <select
+                  value={categoryFilter}
+                  onChange={(e) => handleFilterChange('category', e.target.value)}
+                  className="cursor-pointer rounded-xl border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-sans text-white outline-none transition-colors focus:border-church-gold/50 backdrop-blur-md"
+                  style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\' stroke=\'%23CFB53B\'%3E%3Cpath stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M19 9l-7 7-7-7\'/%3E%3C/svg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 0.75rem center', backgroundSize: '1rem' }}
+                >
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat} className="bg-[#060d1d] text-white">
+                      {cat === 'All' ? t.all : cat === 'Regular' ? t.regular : cat === 'Major Feast' ? t.majorFeast : t.social}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Date search */}
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" />
               <input
                 type="text"
                 value={dateSearch}
                 onChange={(e) => { setDateSearch(e.target.value); setCurrentPage(1); }}
                 placeholder={lang === 'am' ? 'ቀን ፈልግ...' : 'Search month...'}
-                className="bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs font-sans outline-none focus:border-church-gold/50 transition-colors w-28"
+                className="w-44 rounded-xl border border-white/10 bg-white/5 py-1.5 pl-9 text-xs text-white outline-none transition-colors focus:border-church-gold/50 focus:bg-white/10 backdrop-blur-md"
               />
             </div>
 
-            {/* Category Filter */}
-            <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-widest font-bold opacity-50 flex items-center gap-1">
-                <Filter className="w-3 h-3" /> {t.category}
-              </label>
-              <select 
-                value={categoryFilter}
-                onChange={(e) => handleFilterChange('category', e.target.value)}
-                className="bg-white/5 border border-white/10 rounded-lg px-4 py-1.5 text-xs font-sans outline-none focus:border-church-gold/50 transition-colors appearance-none pr-8 cursor-pointer relative"
-                style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\' stroke=\'%23CFB53B\'%3E%3Cpath stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M19 9l-7 7-7-7\'/%3E%3C/svg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 0.5rem center', backgroundSize: '1rem' }}
+            {/* Clear filters */}
+            {(typeFilter !== 'All' || categoryFilter !== 'All' || dateSearch) && (
+              <button
+                onClick={() => { setTypeFilter('All'); setCategoryFilter('All'); setDateSearch(''); setCurrentPage(1); }}
+                className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-church-gold transition-colors hover:text-white"
               >
-                {categories.map(cat => (
-                  <option key={cat} value={cat} className="bg-church-blue text-white">
-                    {cat === 'All' ? t.all : cat === 'Regular' ? t.regular : cat === 'Major Feast' ? t.majorFeast : t.social}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {(typeFilter !== 'All' || categoryFilter !== 'All') && (
-              <button 
-                onClick={() => { handleFilterChange('type', 'All'); handleFilterChange('category', 'All'); }}
-                className="flex items-center gap-2 text-xs text-church-gold hover:text-white transition-colors mt-auto mb-2"
-              >
-                <X className="w-3 h-3" /> {t.clearFilters}
+                <X className="h-3 w-3" /> {t.clearFilters}
               </button>
             )}
           </motion.div>
         </div>
 
+        {/* Featured Feast spotlight */}
         {featuredFeast && (
-          <NextFeastSpotlight
-            lang={lang}
-            category={featuredFeast.displayCategory}
-            date={featuredFeast.date}
-            title={featuredFeast.title}
-            description={featuredFeast.description}
-            onOpen={() => setSelectedEvent(featuredFeast)}
-          />
-        )}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 min-h-[400px]">
-          <AnimatePresence mode="popLayout">
-            {currentEvents.map((event, i) => (
-              <motion.div 
-                layout
-                key={event.title}
-                initial={{ opacity: 0, x: 48, scale: 0.94 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 24, scale: 0.94 }}
-                transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-church-blue/25 transition-all duration-300 group flex flex-col cursor-pointer hover:border-church-gold/40 active:scale-[0.98]"
-                onClick={() => setSelectedEvent(event)}
-              >
-                <div className="h-40 overflow-hidden relative">
-                  <img 
-                    src={event.image} 
-                    alt={event.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1548625361-9a74f402492f?auto=format&fit=crop&q=80&w=800';
-                    }}
-                  />
-                  <div className="absolute top-4 left-4">
-                    <div className={`p-2 rounded-lg backdrop-blur-md ${event.type === 'Spiritual' ? 'bg-church-gold/20 text-church-gold' : 'bg-blue-400/20 text-blue-400'}`}>
-                      {event.type === 'Spiritual' ? <ShieldCheck className="w-5 h-5" /> : <Users className="w-5 h-5" />}
-                    </div>
-                  </div>
-                  <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
-                    <span className="text-[10px] uppercase tracking-widest font-bold text-white/70">{event.displayCategory}</span>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px 0px -60px 0px' }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-12"
+          >
+            <motion.button
+              className="group relative w-full overflow-hidden rounded-3xl text-left transition-all duration-500 hover:shadow-[0_30px_70px_-20px_rgba(0,35,102,0.45)]"
+              onClick={() => setSelectedEvent(featuredFeast)}
+            >
+              {/* Image */}
+              <div className="relative h-[32vw] min-h-[280px] max-h-[420px] overflow-hidden">
+                <img
+                  src={featuredFeast.image}
+                  alt={featuredFeast.title}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] group-hover:brightness-110"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1548625361-9a74f402492f?auto=format&fit=crop&q=80&w=800'; }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+                {/* Echoes */}
+                <div className="absolute left-8 top-8">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-church-gold/30 bg-church-gold/15 px-4 py-1.5 font-sans text-[10px] font-bold uppercase tracking-[0.24em] text-church-gold shadow-gold-soft">
+                    <Sparkles className="h-3 w-3" /> {featuredFeast.displayCategory}
+                  </span>
+                </div>
+                {/* Bottom text */}
+                <div className="absolute bottom-8 left-8 max-w-3xl">
+                  <h2 className="font-serif text-3xl font-bold text-white md:text-5xl lg:text-[2.6rem] leading-tight">
+                    {featuredFeast.title}
+                  </h2>
+                  <div className="mt-3 flex flex-wrap items-center gap-4 font-sans text-sm text-white/70">
+                    <span className="inline-flex items-center gap-2"><CalendarIcon className="h-4 w-4 text-church-gold" /> {featuredFeast.date}</span>
+                    <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 text-church-gold" /> {featuredFeast.time}</span>
+                    {featuredFeast.location && <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-church-gold" /> {featuredFeast.location}</span>}
                   </div>
                 </div>
+                {/* Pulsing entry badge */}
+                <span className="absolute bottom-3 right-6 rounded-full border border-church-gold/40 bg-transparent px-4 py-2 font-sans text-[10px] font-bold uppercase tracking-wider text-church-gold transition-all group-hover:bg-church-gold group-hover:text-white">
+                  {t.details}
+                </span>
+              </div>
+              <div className="p-6">
+                <p className="max-w-3xl font-sans text-white/70 line-clamp-2 md:line-clamp-3">{featuredFeast.description}</p>
+              </div>
+            </motion.button>
+          </motion.div>
+        )}
 
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-xl font-serif font-bold mb-4 group-hover:text-church-gold transition-colors">
+        {/* Event cards: 5-col grid, tilt hover */}
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <AnimatePresence mode="popLayout">
+            {currentEvents.map((event, i) => (
+              <motion.div
+                key={event.title}
+                layout
+                initial={{ opacity: 0, y: 36, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, x: 16, scale: 0.94 }}
+                transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={undefined}
+                className="group cursor-pointer rounded-[1.5rem] border border-white/10 bg-white/5 transition-shadow duration-300 hover:border-church-gold/30 hover:bg-white/8"
+                onClick={() => setSelectedEvent(event)}
+                onMouseMove={tilt}
+                onMouseLeave={tiltReset}
+              >
+                <div className="overflow-hidden rounded-t-[1.5rem]">
+                  <img
+                    src={event.image}
+                    alt={event.title}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1548625361-9a74f402492f?auto=format&fit=crop&q=80&w=800'; }}
+                  />
+                  <div className="absolute top-3 left-3">
+                    <span className="flex items-center gap-1 rounded-full border border-church-gold/35 bg-church-gold/15 px-2.5 py-1 font-sans text-[9px] font-bold uppercase tracking-wider text-church-gold backdrop-blur-sm">
+                      {event.type === 'Spiritual' ? <ShieldCheck className="h-3 w-3" /> : <Users className="h-3 w-3" />}
+                      {event.displayCategory}
+                    </span>
+                  </div>
+                </div>
+                <div className="space-y-2.5 p-4">
+                  <h3 className="font-serif text-base font-bold text-white group-hover:text-church-gold transition-colors line-clamp-2">
                     {event.title}
                   </h3>
-
-                  <div className="space-y-3 font-sans text-sm text-white/70 flex-1">
-                    <div className="flex items-center gap-3">
-                      <CalendarIcon className="w-4 h-4 text-church-gold" />
-                      <span>{event.date}</span>
+                  <div className="space-y-1.5 font-sans text-[12px] text-white/70">
+                    <div className="flex items-center gap-2">
+                      <CalendarIcon className="h-3.5 w-3.5 shrink-0 text-church-gold" />
+                      <span className="truncate">{event.date}</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Clock className="w-4 h-4 text-church-gold" />
-                      <span>{event.time}</span>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-3.5 w-3.5 shrink-0 text-church-gold" />
+                      <span className="truncate">{event.time}</span>
                     </div>
-                  </div>
-
-                  <div className="mt-6 pt-6 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-xs font-sans italic opacity-60">{event.location}</span>
-                    <button className="text-xs uppercase tracking-wider font-bold text-church-gold hover:underline">
-                      {t.details}
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-church-gold" />
+                      <span className="truncate">{event.location}</span>
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -240,165 +287,116 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
           </AnimatePresence>
 
           {filteredEvents.length === 0 && (
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="col-span-full flex flex-col items-center justify-center py-20 text-white/40"
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="col-span-full flex flex-col items-center justify-center rounded-3xl border border-dashed border-church-gold/30 px-6 py-14 text-white/40"
             >
-              <CalendarIcon className="w-12 h-12 mb-4 opacity-20" />
-              <p className="font-sans italic">{t.noEvents}</p>
+              <CalendarIcon className="h-12 w-12 opacity-20" />
+              <p className="mt-4 font-sans text-sm">{t.noEvents}</p>
             </motion.div>
           )}
         </div>
 
-        {/* Pagination Controls */}
+        {/* Pagination — modern */}
         {totalPages > 1 && (
           <div className="mt-12 flex items-center justify-center gap-4">
             <button
-              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+              onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
               disabled={currentPage === 1}
-              className={`p-2 rounded-full border border-white/10 transition-all ${
-                currentPage === 1 
-                  ? 'opacity-20 cursor-not-allowed' 
-                  : 'hover:bg-church-gold hover:border-church-gold'
-              }`}
+              className="rounded-full border border-white/10 p-2 transition-all hover:border-church-gold disabled:opacity-30"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="h-6 w-6 text-white/80" />
             </button>
-            
             <div className="flex items-center gap-2">
               {[...Array(totalPages)].map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setCurrentPage(i + 1)}
-                  className={`w-8 h-8 rounded-full text-sm font-bold transition-all ${
+                  className={`h-8 w-8 cursor-pointer rounded-full font-bold transition-all ${
                     currentPage === i + 1
-                      ? 'bg-church-gold text-white'
-                      : 'hover:bg-white/10'
+                      ? 'bg-church-gold text-white shadow-md shadow-church-gold/30'
+                      : 'text-white/40 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {i + 1}
                 </button>
               ))}
             </div>
-
             <button
-              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+              onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className={`p-2 rounded-full border border-white/10 transition-all ${
-                currentPage === totalPages 
-                  ? 'opacity-20 cursor-not-allowed' 
-                  : 'hover:bg-church-gold hover:border-church-gold'
-              }`}
+              className="rounded-full border border-white/10 p-2 transition-all hover:border-church-gold disabled:opacity-30"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="h-6 w-6 text-white/80" />
             </button>
           </div>
         )}
       </div>
 
-      {/* Event Detail Modal */}
+      {/* Event detail modal — blurred + big */}
       <AnimatePresence>
         {selectedEvent && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedEvent(null)}
-              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
-            />
-            
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedEvent(null)} className="absolute inset-0 bg-slate-950/90 backdrop-blur-md" />
             <motion.div
               layoutId={selectedEvent.title}
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.92, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-2xl bg-church-blue dark:bg-church-nightCard border border-white/10 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col max-h-[95vh]"
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 flex max-h-[95vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-2xl"
             >
-              <button 
-                onClick={() => setSelectedEvent(null)}
-                className="absolute top-4 right-4 p-2 bg-black/50 hover:bg-black/70 text-white rounded-full transition-colors z-20"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              {/* Image */}
+              <div className="relative h-56 shrink-0 overflow-hidden md:h-64">
+                <img src={selectedEvent.image} alt={selectedEvent.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:none" referrerPolicy="no-referrer" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent" />
+                <button onClick={() => setSelectedEvent(null)} className="absolute right-3 top-3 rounded-full bg-black/50 p-2 text-white transition-colors hover:bg-church-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-church-gold">
+                  <X className="h-5 w-5" />
+                </button>
+                <span className="absolute bottom-5 left-6 rounded-full border border-church-gold/30 bg-church-gold/15 px-4 py-1.5 font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-church-gold">
+                  {selectedEvent.displayCategory}
+                </span>
+              </div>
 
-              <div className="h-48 md:h-64 overflow-hidden relative shrink-0">
-                <img 
-                  src={selectedEvent.image} 
-                  alt={selectedEvent.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-church-blue via-transparent to-transparent"></div>
-                <div className="absolute bottom-4 left-6 md:bottom-6 md:left-8">
-                  <span className="inline-block px-3 py-1 bg-church-gold/20 text-church-gold rounded-full text-[10px] uppercase tracking-widest font-bold mb-2 md:mb-4 backdrop-blur-md border border-church-gold/30">
-                    {selectedEvent.displayCategory}
-                  </span>
-                  <h2 className="text-2xl md:text-3xl font-serif font-bold text-white">
-                    {selectedEvent.title}
-                  </h2>
+              {/* Details */}
+              <div className="flex-1 space-y-6 overflow-y-auto px-7 py-6 md:px-8 md:py-6">
+                <h2 className="font-serif text-2xl font-bold text-white md:text-3xl">{selectedEvent.title}</h2>
+
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                  {[
+                    { icon: <CalendarIcon className="h-5 w-5 text-church-gold" />, label: t.dateLabel, value: selectedEvent.date },
+                    { icon: <Clock className="h-5 w-5 text-church-gold" />, label: t.timeLabel, value: selectedEvent.time },
+                    { icon: <ShieldCheck className="h-5 w-5 text-church-gold" />, label: t.typeLabel, value: selectedEvent.displayType },
+                    { icon: <MapPin className="h-5 w-5 text-church-gold" />, label: t.locationLabel, value: selectedEvent.location },
+                  ].map((d, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <div className="rounded-xl bg-white/5 p-2.5">{d.icon}</div>
+                      <div>
+                        <p className="font-sans text-[10px] font-bold uppercase tracking-wider text-white/40">{d.label}</p>
+                        <p className="mt-0.5 font-sans text-sm font-medium text-white">{d.value}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="border-t border-white/10 pt-6">
+                  <h4 className="mb-3 font-serif text-xs font-bold uppercase tracking-wider text-church-gold">
+                    <span>☦</span> {lang === 'am' ? 'ሙሉ ማብራሪያ' : 'Full Description'}
+                  </h4>
+                  <p className="max-h-44 overflow-y-auto font-sans text-sm leading-relaxed whitespace-pre-line text-slate-200">
+                    {selectedEvent.description}
+                  </p>
                 </div>
               </div>
 
-              <div className="p-6 md:p-8 space-y-6 overflow-y-auto flex-1">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="flex items-center gap-3 text-white/70">
-                    <div className="p-2 bg-white/5 rounded-lg">
-                      <CalendarIcon className="w-5 h-5 text-church-gold" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-wider font-bold opacity-50">{t.dateLabel}</p>
-                      <p className="font-sans text-sm">{selectedEvent.date}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 text-white/70">
-                    <div className="p-2 bg-white/5 rounded-lg">
-                      <Clock className="w-5 h-5 text-church-gold" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-wider font-bold opacity-50">{t.timeLabel}</p>
-                      <p className="font-sans text-sm">{selectedEvent.time}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 text-white/70">
-                    <div className="p-2 bg-white/5 rounded-lg">
-                      <Filter className="w-5 h-5 text-church-gold" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-wider font-bold opacity-50">{t.typeLabel}</p>
-                      <p className="font-sans text-sm">{selectedEvent.displayType}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 text-white/70">
-                    <div className="p-2 bg-white/5 rounded-lg">
-                      <ShieldCheck className="w-5 h-5 text-church-gold" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-wider font-bold opacity-50">{t.locationLabel}</p>
-                      <p className="font-sans text-sm">{selectedEvent.location}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-6 border-t border-white/10">
-                  <h4 className="text-church-gold font-serif text-xs font-bold tracking-wider uppercase mb-3 flex items-center gap-1.5 opacity-90">
-                    <span>☦</span> {lang === 'am' ? 'ሙሉ ማብራሪያ' : 'Full Description'}
-                  </h4>
-                  <div className="max-h-40 md:max-h-56 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-church-gold/30 hover:scrollbar-thumb-church-gold/50 scrollbar-track-transparent">
-                    <p className="text-church-cream/80 leading-relaxed font-sans whitespace-pre-line text-sm md:text-base">
-                      {selectedEvent.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-4 flex justify-end">
-                  <button 
-                    onClick={() => setSelectedEvent(null)}
-                    className="px-8 py-2.5 bg-church-gold text-white font-bold rounded-xl hover:bg-church-gold/90 transition-all shadow-lg shadow-church-gold/20"
-                  >
-                    {t.close}
-                  </button>
-                </div>
+              <div className="flex justify-end border-t border-white/10 px-8 py-5">
+                <button
+                  onClick={() => setSelectedEvent(null)}
+                  className="rounded-2xl bg-church-gold px-6 py-2.5 font-serif font-bold text-white transition-all hover:bg-church-gold/90 hover:shadow-lg hover:shadow-church-gold/30"
+                >
+                  {t.close}
+                </button>
               </div>
             </motion.div>
           </div>
@@ -409,4 +407,3 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
 };
 
 export default EventCalendar;
-
