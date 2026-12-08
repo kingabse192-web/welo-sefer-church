@@ -290,11 +290,14 @@ html.dark {
     height: 140%;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
     transform: skewX(-18deg);
-    animation: glass-sheen 7s ease-in-out infinite;
+    opacity: 0;
     pointer-events: none;
   }
-  .v2-glass:hover::after {
-    animation-duration: 2.8s;
+  @media (hover: hover) and (pointer: fine) {
+    .v2-glass:hover::after {
+      animation: glass-sheen 2.8s ease-in-out;
+      opacity: 1;
+    }
   }
 
   /* --- mask text reveal (soft clip) --- */
