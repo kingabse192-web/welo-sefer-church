@@ -13,6 +13,15 @@ html {
 
 body {
   overflow-x: hidden;
+  width: 100%;
+}
+
+/* iOS/Safari safe areas + smoother rendering */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
 }
 
 html.dark {
@@ -52,6 +61,14 @@ html.dark {
 
   img, svg, video {
     max-width: 100%;
+  }
+
+  *, *::before, *::after {
+    min-width: 0;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
   }
   
   .lang-am {
@@ -232,7 +249,8 @@ html.dark {
     border: 1px solid var(--v2-glass-border);
     border-radius: var(--v2-radius);
     box-shadow: var(--v2-glass-shadow);
-    backdrop-filter: blur(8px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
   }
 
   /* --- mask text reveal (soft clip) --- */
