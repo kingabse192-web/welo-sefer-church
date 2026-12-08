@@ -51,9 +51,9 @@ html.dark {
   
   .lang-am {
     font-family: var(--font-amharic) !important;
-    line-height: 1.8;
-    letter-spacing: 0.02em;
-    word-spacing: 0.1em;
+    line-height: 1.7;
+    letter-spacing: 0;
+    word-spacing: 0.02em;
   }
 
   .lang-am h1, 
@@ -62,9 +62,21 @@ html.dark {
   .lang-am h4,
   .lang-am .font-serif {
     font-family: var(--font-amharic-serif) !important;
-    line-height: 1.4;
+    line-height: 1.35;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
+  }
+
+  @media (max-width: 640px) {
+    .lang-am {
+      line-height: 1.65;
+      word-spacing: 0.01em;
+    }
+    .lang-am h1,
+    .lang-am h2,
+    .lang-am h3 {
+      line-height: 1.25;
+    }
   }
 
   /* Specific Amharic design improvements */
@@ -411,10 +423,14 @@ html.dark {
   .v2-tag {
     font-family: 'Inter', sans-serif;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     font-size: 0.65rem;
+    line-height: 1.5;
     color: var(--v2-muted-deep);
+  }
+  @media (max-width: 640px) {
+    .v2-tag { letter-spacing: 0.1em; }
   }
   .v2-lead {
     font-family: 'Inter', sans-serif;
