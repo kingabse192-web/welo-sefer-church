@@ -60,67 +60,22 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
     setIsSubmitting(true);
     setStatus(lang === 'am' ? 'በመላክ ላይ...' : 'Sending message...');
 
+    const subject = `Welo Sefer Church Contact - Message from ${formData.name}`;
+    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`;
+    const mailto = `mailto:absalew1234@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
     try {
-      const response = await fetch("https://formsubmit.co/ajax/absalew1234@gmail.com", {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          _subject: `Welo Sefer Church Contact - Message from ${formData.name}`,
-          _captcha: "false",
-          _template: "table"
-        })
-      });
-
-      if (response.ok) {
-        setStatus(lang === 'am' ? 'መልእክትዎ በተሳካ ሁኔታ ተልኳል!' : 'Message sent successfully!');
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        throw new Error("Failed to send form via API");
-      }
+      // Most reliable on all phones/devices: open the user's mail app addressed to absalew1234@gmail.com
+      window.location.href = mailto;
+      setStatus(lang === 'am' ? 'የኢሜይል መተግበሪያዎ ተከፍቷል። መልዕክቱን ይላኩ።' : 'Your email app opened. Please press Send to deliver your message.');
+      setFormData({ name: '', email: '', message: '' });
     } catch (error) {
-      console.warn("AJAX submission failed, engaging native form fallback:", error);
-      try {
-        const fallbackForm = document.createElement("form");
-        fallbackForm.method = "POST";
-        fallbackForm.action = "https://formsubmit.co/absalew1234@gmail.com";
-        fallbackForm.style.display = "none";
-
-        const fields: Record<string, string> = {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          _subject: `Welo Sefer Church Contact - Message from ${formData.name}`,
-          _captcha: "false",
-          _template: "table"
-        };
-
-        for (const [key, value] of Object.entries(fields)) {
-          const input = document.createElement("input");
-          input.type = "hidden";
-          input.name = key;
-          input.value = value;
-          fallbackForm.appendChild(input);
-        }
-
-        document.body.appendChild(fallbackForm);
-        fallbackForm.submit();
-
-        setStatus(lang === 'am' ? 'መልእክትዎ በደህንነት እየተላከ ነው...' : 'Submitting message securely...');
-        setFormData({ name: '', email: '', message: '' });
-      } catch (fallbackError) {
-        console.error("Critical fallback failure:", fallbackError);
-        setStatus(lang === 'am' ? 'መልዕክት መላክ አልተሳካም። እባክዎ እንደገና ይሞክሩ።' : 'Failed to send message. Please try again.');
-      }
+      console.error("Mailto failed:", error);
+      setStatus(lang === 'am' ? 'መልዕክት መላክ አልተሳካም። እባክዎ በቀጥታ ወደ absalew1234@gmail.com ይላኩ።' : 'Could not open email app. Please email absalew1234@gmail.com directly.');
     } finally {
       setIsSubmitting(false);
       if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
-      statusTimerRef.current = setTimeout(() => setStatus(''), 5000);
+      statusTimerRef.current = setTimeout(() => setStatus(''), 6000);
     }
   };
 
