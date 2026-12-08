@@ -117,12 +117,12 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
               <label className="flex items-center gap-1 font-sans text-[10px] font-bold uppercase tracking-widest opacity-50">
                 <Filter className="h-3 w-3" /> {t.filterType}
               </label>
-              <div className="flex rounded-full border border-white/10 bg-white/5 p-1 backdrop-blur-md">
+              <div className="flex flex-wrap rounded-2xl border border-white/10 bg-white/5 p-1 backdrop-blur-md sm:rounded-full">
                 {types.map((type) => (
                   <button
                     key={type}
                     onClick={() => handleFilterChange('type', type)}
-                    className={`cursor-pointer rounded-full px-4 py-1.5 font-sans text-xs transition-all ${
+                    className={`cursor-pointer rounded-full px-3 py-1.5 font-sans text-[11px] transition-all sm:px-4 sm:text-xs ${
                       typeFilter === type
                         ? 'bg-church-gold font-semibold text-white shadow-md shadow-church-gold/30'
                         : 'font-medium text-white/60 hover:bg-white/8 hover:text-white'
@@ -156,14 +156,14 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
             </div>
 
             {/* Date search */}
-            <div className="relative">
+            <div className="relative w-full sm:w-auto">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" />
               <input
                 type="text"
                 value={dateSearch}
                 onChange={(e) => { setDateSearch(e.target.value); setCurrentPage(1); }}
                 placeholder={lang === 'am' ? 'ቀን ፈልግ...' : 'Search month...'}
-                className="w-44 rounded-xl border border-white/10 bg-white/5 py-1.5 pl-9 text-xs text-white outline-none transition-colors focus:border-church-gold/50 focus:bg-white/10 backdrop-blur-md"
+                className="w-full rounded-xl border border-white/10 bg-white/5 py-2 pl-9 pr-3 text-xs text-white outline-none transition-colors focus:border-church-gold/50 focus:bg-white/10 backdrop-blur-md sm:w-44 sm:py-1.5"
               />
             </div>
 
@@ -209,20 +209,21 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
                   </span>
                 </div>
                 {/* Bottom text */}
-                <div className="absolute bottom-8 left-8 max-w-3xl">
-                  <h2 className="font-serif text-3xl font-bold text-white md:text-5xl lg:text-[2.6rem] leading-tight">
-                    {featuredFeast.title}
-                  </h2>
-                  <div className="mt-3 flex flex-wrap items-center gap-4 font-sans text-sm text-white/70">
-                    <span className="inline-flex items-center gap-2"><CalendarIcon className="h-4 w-4 text-church-gold" /> {featuredFeast.date}</span>
-                    <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 text-church-gold" /> {featuredFeast.time}</span>
-                    {featuredFeast.location && <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-church-gold" /> {featuredFeast.location}</span>}
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+                  <div className="max-w-3xl pr-2 sm:pr-24">
+                    <h2 className="font-serif text-2xl font-bold leading-tight text-white sm:text-3xl md:text-5xl lg:text-[2.6rem]">
+                      {featuredFeast.title}
+                    </h2>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-sans text-xs text-white/75 sm:text-sm">
+                      <span className="inline-flex items-center gap-2"><CalendarIcon className="h-4 w-4 shrink-0 text-church-gold" /> <span className="break-words">{featuredFeast.date}</span></span>
+                      <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 shrink-0 text-church-gold" /> <span className="break-words">{featuredFeast.time}</span></span>
+                      {featuredFeast.location && <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-church-gold" /> <span className="break-words">{featuredFeast.location}</span></span>}
+                    </div>
+                    <span className="mt-4 inline-flex rounded-full border border-church-gold/40 bg-black/10 px-4 py-2 font-sans text-[10px] font-bold uppercase tracking-wider text-church-gold backdrop-blur-sm transition-all group-hover:bg-church-gold group-hover:text-white sm:absolute sm:bottom-8 sm:right-6 sm:mt-0">
+                      {t.details}
+                    </span>
                   </div>
                 </div>
-                {/* Pulsing entry badge */}
-                <span className="absolute bottom-3 right-6 rounded-full border border-church-gold/40 bg-transparent px-4 py-2 font-sans text-[10px] font-bold uppercase tracking-wider text-church-gold transition-all group-hover:bg-church-gold group-hover:text-white">
-                  {t.details}
-                </span>
               </div>
               <div className="p-6">
                 <p className="max-w-3xl font-sans text-white/70 line-clamp-2 md:line-clamp-3">{featuredFeast.description}</p>
