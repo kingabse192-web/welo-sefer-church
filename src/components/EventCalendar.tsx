@@ -249,7 +249,7 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
                 onMouseMove={tilt}
                 onMouseLeave={tiltReset}
               >
-                <div className="overflow-hidden rounded-t-[1.5rem]">
+                <div className="relative overflow-hidden rounded-t-[1.5rem]">
                   <img
                     src={event.image}
                     alt={event.title}
@@ -257,15 +257,15 @@ const EventCalendar: React.FC<EventCalendarProps> = ({ lang }) => {
                     referrerPolicy="no-referrer"
                     onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1548625361-9a74f402492f?auto=format&fit=crop&q=80&w=800'; }}
                   />
-                  <div className="absolute top-3 left-3">
-                    <span className="flex items-center gap-1 rounded-full border border-church-gold/35 bg-church-gold/15 px-2.5 py-1 font-sans text-[9px] font-bold uppercase tracking-wider text-church-gold backdrop-blur-sm">
-                      {event.type === 'Spiritual' ? <ShieldCheck className="h-3 w-3" /> : <Users className="h-3 w-3" />}
-                      {event.displayCategory}
+                  <div className="absolute left-2 top-2 right-2 sm:left-3 sm:top-3 sm:right-auto">
+                    <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-church-gold/35 bg-black/25 px-2 py-1 font-sans text-[9px] font-bold uppercase tracking-wider text-church-gold backdrop-blur-sm">
+                      {event.type === 'Spiritual' ? <ShieldCheck className="h-3 w-3 shrink-0" /> : <Users className="h-3 w-3 shrink-0" />}
+                      <span className="truncate">{event.displayCategory}</span>
                     </span>
                   </div>
                 </div>
-                <div className="space-y-2.5 p-4">
-                  <h3 className="font-serif text-base font-bold text-white group-hover:text-church-gold transition-colors line-clamp-2">
+                <div className="space-y-2 p-3 sm:space-y-2.5 sm:p-4">
+                  <h3 className="font-serif text-[15px] font-bold leading-snug text-white transition-colors group-hover:text-church-gold line-clamp-2 sm:text-base">
                     {event.title}
                   </h3>
                   <div className="space-y-1.5 font-sans text-[12px] text-white/70">
