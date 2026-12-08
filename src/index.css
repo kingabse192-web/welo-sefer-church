@@ -6,7 +6,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
   -webkit-tap-highlight-color: transparent;
-  background-color: #FDFCF6;
+  background-color: #FAFAF8;
   transition: background-color 0.5s ease;
   overflow-x: hidden;
 }
@@ -14,6 +14,7 @@ html {
 body {
   overflow-x: hidden;
   width: 100%;
+  transition: background-color 0.45s ease, color 0.45s ease;
 }
 
 /* iOS/Safari safe areas + smoother rendering */
@@ -25,7 +26,7 @@ body {
 }
 
 html.dark {
-  background-color: #050d1f;
+  background-color: #060b16;
 }
 
 :root {
@@ -266,6 +267,7 @@ html.dark {
     -webkit-backdrop-filter: blur(16px) saturate(1.15);
     backdrop-filter: blur(16px) saturate(1.15);
     position: relative;
+    overflow: hidden;
   }
   .v2-glass::before {
     content: '';
@@ -278,6 +280,21 @@ html.dark {
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
+  }
+  .v2-glass::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -130%;
+    width: 60%;
+    height: 140%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.75s ease;
+    pointer-events: none;
+  }
+  .v2-glass:hover::after {
+    left: 140%;
   }
 
   /* --- mask text reveal (soft clip) --- */
