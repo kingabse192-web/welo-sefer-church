@@ -98,7 +98,7 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white p-8 shadow-md transition-colors duration-500 hover:shadow-lg hover:shadow-church-blue/5 dark:border-slate-700/50 dark:bg-slate-900/90"
+            className="group relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white p-6 shadow-md transition-colors duration-500 hover:shadow-lg hover:shadow-church-blue/5 dark:border-slate-700/50 dark:bg-slate-900/90 sm:p-8"
           >
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(212,175,55,0.08),transparent_70%)]" />
             <div className="pointer-events-none absolute top-0 right-0 h-48 w-48 rounded-full bg-church-gold/8 blur-3xl transition-transform duration-700 group-hover:scale-150" />
@@ -109,7 +109,7 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
                   <div className="h-28 w-28 overflow-hidden rounded-3xl border-4 border-church-gold shadow-2xl transition-transform duration-500 group-hover:scale-105">
                     <img src="developer.jpg" alt="Developer" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
                   </div>
-                  <div className="absolute -right-3 -top-3 rounded-2xl bg-gradient-to-br from-church-gold to-church-gold p-3 shadow-lg transition-transform duration-300 group-hover:scale-110">
+                  <div className="absolute -right-2 -top-2 rounded-2xl bg-gradient-to-br from-church-gold to-church-gold p-2.5 shadow-lg transition-transform duration-300 group-hover:scale-110 sm:-right-3 sm:-top-3 sm:p-3">
                     <Code2 className="h-5 w-5 text-white" />
                   </div>
                 </div>
@@ -193,7 +193,7 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
                   <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border-4 border-church-gold bg-gradient-to-br from-church-gold/20 to-church-gold/15 shadow-2xl transition-transform duration-500 group-hover:scale-105">
                     <span className="font-serif text-5xl font-bold text-church-gold">S</span>
                   </div>
-                  <div className="absolute -right-3 -top-3 rounded-2xl bg-gradient-to-br from-church-gold to-church-gold p-3 shadow-lg transition-transform duration-300 group-hover:scale-110">
+                  <div className="absolute -right-2 -top-2 rounded-2xl bg-gradient-to-br from-church-gold to-church-gold p-2.5 shadow-lg transition-transform duration-300 group-hover:scale-110 sm:-right-3 sm:-top-3 sm:p-3">
                     <Code2 className="h-5 w-5 text-white" />
                   </div>
                 </div>
