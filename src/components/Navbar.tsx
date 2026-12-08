@@ -74,7 +74,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, theme, toggleLang, toggleTheme })
       }`}
     >
       <div
-        className={`mx-auto max-w-7xl rounded-full border px-5 py-3 backdrop-blur-xl transition-all duration-500 ${
+        className={`mx-auto max-w-7xl rounded-full border px-3 py-2.5 backdrop-blur-xl transition-all duration-500 sm:px-5 sm:py-3 ${
           active || scrolled
             ? 'border-church-gold/25 bg-white/75 shadow-[0_8px_30px_-10px_rgba(0,35,102,0.16)] dark:bg-slate-950/70 dark:shadow-black/20'
             : 'border-transparent bg-transparent'
@@ -90,7 +90,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, theme, toggleLang, toggleTheme })
               <img src="logo.png" alt="Church Logo" className="h-full w-full object-cover transition-transform duration-500 group-hover:rotate-180" referrerPolicy="no-referrer" />
             </button>
             <NavLink to="/" className="min-w-0 cursor-pointer" onClick={closeDrawer}>
-              <span className="block truncate font-serif font-bold text-lg tracking-tight text-church-blue transition-colors dark:text-church-gold md:text-xl">
+              <span className="block truncate font-serif text-[15px] font-bold tracking-tight text-church-blue transition-colors dark:text-church-gold sm:text-lg md:text-xl">
                 Welo Sefer Church
               </span>
             </NavLink>
@@ -137,7 +137,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, theme, toggleLang, toggleTheme })
           </div>
 
           {/* Mobile controls + hamburger */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-1.5 sm:gap-2 md:hidden">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.9 }}
