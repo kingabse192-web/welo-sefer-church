@@ -55,7 +55,7 @@ const HistorySection: React.FC<HistorySectionProps> = ({ lang }) => {
         <OrnamentDivider className="mb-10 text-church-gold/70 dark:text-church-gold/80" />
 
         {/* ---- Evolution Timeline (alternating sides) ---- */}
-        <div className="mb-20">
+        <div className={activeTab === 'evolution' ? 'mb-20' : 'hidden'}>
           <div className="mb-12 text-center">
             <p className="font-serif text-lg italic text-church-blue dark:text-church-gold opacity-85">{t.evolutionSub}</p>
           </div>
