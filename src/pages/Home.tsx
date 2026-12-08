@@ -29,10 +29,10 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
       <section className="relative py-24 md:py-32 bg-church-cream dark:bg-slate-950 overflow-hidden transition-colors duration-500">
         {/* Hero wordmarks (soft) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
-          <span className="absolute right-[4%] top-[4%] font-serif font-black italic text-[9vw] md:text-[11vw] leading-none whitespace-nowrap select-none text-gold-deep/12 opacity-0 animate-[v2-pulse_7s_ease_infinite]">
+          <span className="absolute right-[4%] top-[4%] font-serif font-black italic text-[10vw] leading-none whitespace-nowrap select-none text-gold-deep/10 md:text-[11vw]">
             {lang === 'am' ? 'ወሎ ሰፈር' : 'Welo Sefer'}
           </span>
-          <span className="absolute left-[3%] bottom-[4%] font-serif font-black uppercase text-[10vw] md:text-[13vw] leading-none whitespace-nowrap select-none text-slate-200/5 dark:text-slate-500/8">
+          <span className="absolute left-[3%] bottom-[4%] font-serif font-black uppercase text-[11vw] leading-none whitespace-nowrap select-none text-slate-200/5 dark:text-slate-500/10 md:text-[13vw]">
             {lang === 'am' ? 'ወሎ ሰፈር' : 'Welo Sefer'}
           </span>
         </div>
