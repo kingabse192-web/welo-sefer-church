@@ -8,6 +8,11 @@ html {
   -webkit-tap-highlight-color: transparent;
   background-color: #FDFCF6;
   transition: background-color 0.5s ease;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
 }
 
 html.dark {
