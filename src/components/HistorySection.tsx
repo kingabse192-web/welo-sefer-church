@@ -61,8 +61,8 @@ const HistorySection: React.FC<HistorySectionProps> = ({ lang }) => {
           </div>
 
           <div className="relative">
-            {/* Spine */}
-            <div className="pointer-events-none absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-church-gold/30 to-transparent" />
+            {/* Spine (desktop only) */}
+            <div className="pointer-events-none absolute top-0 left-1/2 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-church-gold/30 to-transparent md:block" />
 
             {stages.map((stage, idx) => {
               const textFirst = stage.id % 2 === 0;
@@ -72,54 +72,37 @@ const HistorySection: React.FC<HistorySectionProps> = ({ lang }) => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true, margin: '0px 0px -60px 0px' }}
                   transition={{ duration: 0.65, delay: 0.2 + idx * 0.2 }}
-                  className="overflow-hidden rounded-3xl border border-slate-200 shadow-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-elev-3 md:w-full dark:border-slate-700/60 dark:shadow-[0_20px_60px_rgba(0,0,0,0.55)]"
-                  style={{ order: textFirst ? 2 : 1 }}
+                  className={`overflow-hidden rounded-3xl border border-slate-200 shadow-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-elev-3 dark:border-slate-700/60 dark:shadow-[0_20px_60px_rgba(0,0,0,0.55)] ${textFirst ? 'md:order-2' : 'md:order-1'}`}
                 >
-                  <img src={stage.img} alt="" className="h-72 w-full object-cover transition-transform duration-600 group-hover:scale-[1.03]" referrerPolicy="no-referrer" loading="lazy" />
+                  <img src={stage.img} alt="" className="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] sm:h-72" referrerPolicy="no-referrer" loading="lazy" />
                 </motion.div>
               );
               const text = (
                 <motion.div
-                  initial={{ opacity: 0, x: textFirst ? -30 : 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-                  transition={{ duration: 0.6, delay: 0.12 + idx * 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-4 md:pl-16 md:pr-4 md:py-8"
-                  style={{ order: textFirst ? 1 : 2 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '0px 0px -60px 0px' }}
+                  transition={{ duration: 0.6, delay: 0.1 + idx * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  className={`space-y-4 py-2 md:py-8 md:px-6 ${textFirst ? 'md:order-1' : 'md:order-2'}`}
                 >
-                  <span className="v2-tag inline-flex items-center gap-2 rounded-full border border-church-gold/25 bg-church-gold/10 px-4 py-1.5 font-sans font-bold uppercase tracking-[0.26em] text-church-gold transition-all duration-300 hover:border-church-gold/40">
+                  <span className="v2-tag inline-flex items-center gap-2 rounded-full border border-church-gold/25 bg-church-gold/10 px-4 py-1.5 font-sans font-bold uppercase tracking-[0.2em] text-church-gold">
                     <stage.icon className="h-3 w-3 text-church-gold" />
                     {stage.title}
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-slate-800 dark:text-slate-100 md:text-3xl lg:text-4xl">{stage.title}</h3>
                   <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">{stage.desc}</p>
-                  <blockquote className="border-l-4 border-church-gold pl-4 text-sm font-italic text-slate-700 dark:text-slate-300 md:pr-4">
+                  <blockquote className="border-l-4 border-church-gold pl-4 text-sm italic text-slate-700 dark:text-slate-300">
                     &ldquo;{stage.quote}&rdquo;
                   </blockquote>
-                  {/* Timeline dot — decorative */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-1/2 top-1/2 -translate-x-1/2 rounded-full bg-church-gold shadow-gold-soft md:left-auto md:translate-x-0 md:rounded-none md:bg-transparent md:text-xl md:translate-y-[-8px] hidden"
-                    style={{ width: '8px', height: '8px', animation: 'v2-pulse-med 5s ease-in-out infinite', visibility: textFirst ? 'visible' : 'hidden' }}
-                  />
                 </motion.div>
               );
               return (
                 <motion.div
                   key={stage.id}
-                  className="grid grid-cols-2 items-center gap-x-8 gap-y-8 py-12 md:gap-x-20 md:gap-y-4 md:px-12"
+                  className="grid grid-cols-1 items-center gap-6 py-8 md:grid-cols-2 md:gap-x-16 md:gap-y-4 md:py-12 md:px-8"
                 >
-                  {textFirst ? (
-                    <>
-                      {text}
-                      {img}
-                    </>
-                  ) : (
-                    <>
-                      {img}
-                      {text}
-                    </>
-                  )}
+                  {img}
+                  {text}
                 </motion.div>
               );
             })}
