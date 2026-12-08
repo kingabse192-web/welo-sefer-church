@@ -17,7 +17,7 @@ const GalleryCard: React.FC<{ photo: Photo; index: number; label: string; onOpen
   onOpen,
 }) => {
   const [loaded, setLoaded] = useState(false);
-  const eager = index < 8;
+  const eager = index < 2;
 
   return (
     <motion.button
@@ -41,11 +41,12 @@ const GalleryCard: React.FC<{ photo: Photo; index: number; label: string; onOpen
         width={photo.width}
         height={photo.height}
         loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={eager ? 'high' : 'low'}
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
         className={
-          'w-full transition-all duration-500 ease-out ' +
+          'block w-full transition-all duration-500 ease-out ' +
           (loaded ? 'opacity-100' : 'opacity-0') +
           ' group-hover:scale-[1.04]'
         }
