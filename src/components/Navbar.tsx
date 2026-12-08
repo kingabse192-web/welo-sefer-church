@@ -87,7 +87,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, theme, toggleLang, toggleTheme })
               onClick={() => setShowFeastPopup(true)}
               className="group relative w-9 h-9 shrink-0 overflow-hidden rounded-full border-2 border-church-gold shadow-sm transition-all duration-300 hover:ring-2 hover:ring-church-gold/50 active:scale-95"
             >
-              <img src="logo.png" alt="Church Logo" className="h-full w-full object-cover transition-transform duration-500 group-hover:rotate-180" referrerPolicy="no-referrer" />
+              <img src="logo.png" alt="Church Logo" width={36} height={36} loading="eager" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:rotate-180" referrerPolicy="no-referrer" />
             </button>
             <NavLink to="/" className="min-w-0 cursor-pointer" onClick={closeDrawer}>
               <span className="block truncate font-serif text-[15px] font-bold tracking-tight text-church-blue transition-colors dark:text-church-gold sm:text-lg md:text-xl">
