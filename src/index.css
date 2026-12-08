@@ -285,16 +285,16 @@ html.dark {
     content: '';
     position: absolute;
     top: -20%;
-    left: -130%;
-    width: 60%;
+    left: -140%;
+    width: 55%;
     height: 140%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
     transform: skewX(-18deg);
-    transition: left 0.75s ease;
+    animation: glass-sheen 7s ease-in-out infinite;
     pointer-events: none;
   }
   .v2-glass:hover::after {
-    left: 140%;
+    animation-duration: 2.8s;
   }
 
   /* --- mask text reveal (soft clip) --- */
@@ -515,4 +515,16 @@ html.dark {
 .v2-dots {
   background-image: radial-gradient(rgba(207, 181, 59, 0.13) 1px, transparent 1px);
   background-size: 18px 18px;
+}
+
+
+@keyframes glass-sheen {
+  0% { left: -140%; opacity: 0; }
+  10% { opacity: 1; }
+  55% { left: 160%; opacity: 0; }
+  100% { left: 160%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-glass::after { animation: none !important; transition: none !important; }
 }
