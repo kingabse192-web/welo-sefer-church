@@ -37,9 +37,9 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
           </span>
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-12 md:gap-16 items-start">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left: Editorials */}
-          <div className="md:col-span-7 space-y-8">
+          <div className="lg:col-span-7 space-y-8">
             {/* Tag */}
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
               <span className="v2-tag inline-flex items-center gap-2 text-gold-deep">
@@ -75,7 +75,7 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
               transition={{ duration: 0.8, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
               className="flex items-center gap-4"
             >
-              <img src="logo.png" alt="Welo Sefer St. Maryam" loading="lazy" className="h-11 w-11 object-contain" />
+              <img src="logo.png" alt="Welo Sefer St. Maryam" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 object-contain" />
               <span className="h-px flex-1 max-w-[160px] bg-church-gold/40" />
             </motion.div>
           </div>
@@ -85,10 +85,10 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
             initial={{ opacity: 0, x: 26 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="md:col-span-5 self-stretch"
+            className="lg:col-span-5 self-stretch"
           >
             <span className="v2-tag mb-6 block">{t.footer.quickLinks}</span>
-            <nav className="md:pl-10 md:border-l md:border-church-gold/25" aria-label="Quick Links">
+            <nav className="lg:pl-10 lg:border-l lg:border-church-gold/25" aria-label="Quick Links">
               <ul className="space-y-1">
                 {links.map((link, i) => (
                   <motion.li
