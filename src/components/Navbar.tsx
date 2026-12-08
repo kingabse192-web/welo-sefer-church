@@ -310,13 +310,13 @@ const Navbar: React.FC<NavbarProps> = ({ lang, theme, toggleLang, toggleTheme })
               onClick={() => setShowFeastPopup(false)}
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 30, translateX: '-50%' }}
-              animate={{ opacity: 1, scale: 1, y: 0, translateX: '-50%' }}
-              exit={{ opacity: 0, scale: 0.95, y: 20, translateX: '-50%' }}
+              initial={{ opacity: 0, scale: 0.96, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ type: 'spring', damping: 24, stiffness: 300 }}
-              className="absolute left-1/2 top-1/2 w-[90%] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border border-church-gold/20 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.45)] dark:bg-slate-900"
+              className="absolute left-1/2 top-1/2 w-[92%] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border border-church-gold/20 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.45)] dark:bg-slate-900"
             >
-              <div className="rounded-t-[2rem] bg-gradient-to-r from-church-gold/10 via-church-blue/5 to-church-gold/5 px-7 py-6 border-b border-church-gold/10">
+              <div className="rounded-t-[2rem] bg-gradient-to-r from-church-gold/10 via-church-blue/5 to-church-gold/5 px-5 py-5 sm:px-7 sm:py-6 border-b border-church-gold/10">
                 <div className="flex items-center justify-between">
                   <span className="font-serif text-[10px] font-bold uppercase tracking-[0.28em] text-church-gold">
                     {lang === 'am' ? 'ወርሃዊ የንግሥ በዓላት' : 'Monthly Feast Schedule'}
@@ -330,7 +330,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, theme, toggleLang, toggleTheme })
                 </h3>
               </div>
 
-              <div className="space-y-4 px-7 py-6">
+              <div className="space-y-4 px-5 py-5 sm:px-7 sm:py-6">
                 {[
                   {
                     num: '19',
@@ -359,7 +359,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, theme, toggleLang, toggleTheme })
                 ))}
               </div>
 
-              <div className="flex items-center justify-between border-t border-church-gold/10 px-7 py-4">
+              <div className="flex items-center justify-between gap-3 border-t border-church-gold/10 px-5 py-4 sm:px-7">
                 <span className="font-sans text-[10px] font-medium uppercase tracking-wider text-slate-400">
                   {lang === 'am' ? 'መረጃው ከ10 ሰከንድ በኋላ ይዘጋል' : 'Auto-closes in 10s'}
                 </span>
