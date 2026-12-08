@@ -35,14 +35,21 @@ export function getGalleryPhotos(lang: Language): Photo[] {  const items = trans
 /** Warms the gallery cache while the user is idle so the page opens instantly. */
 export function prefetchGalleryPhotos(): void {
   if (typeof window === 'undefined') return;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const saveData = !!conn?.saveData;
+  const slow = /2g/.test(conn?.effectiveType || '');
+  const smallScreen = window.matchMedia?.('(max-width: 768px)').matches ?? false;
+  // On phones/slow connections, skip prefetch to keep first load fast.
+  if (saveData || slow || smallScreen) return;
   const load = () => {
-    getGalleryPhotos('en').slice(0, 8).forEach((photo) => {
+    getGalleryPhotos('en').slice(0, 2).forEach((photo) => {
       const img = new Image();
+      img.decoding = 'async';
       img.src = photo.url;
     });
   };
   const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
     .requestIdleCallback;
-  if (typeof idle === 'function') idle(load, { timeout: 3000 });
-  else window.setTimeout(load, 1500);
+  if (typeof idle === 'function') idle(load, { timeout: 4000 });
+  else window.setTimeout(load, 2500);
 }
