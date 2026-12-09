@@ -531,3 +531,8 @@ html.dark {
 @media (prefers-reduced-motion: reduce) {
   .v2-glass::after { animation: none !important; transition: none !important; }
 }
+
+
+.device-support-panel.v2-glass { overflow: visible; }
+.device-support-panel summary { list-style: none; }
+.device-support-panel summary::-webkit-details-marker { display: none; }
