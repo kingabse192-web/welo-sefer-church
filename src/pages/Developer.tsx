@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, Code2, Instagram } from 'lucide-react';
 import { Language, translations } from '../translations';
+import DeviceSupport from '../components/DeviceSupport';
 
 interface DeveloperPageProps {
   lang: Language;
@@ -310,6 +311,9 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
             </div>
           </motion.div>
         </div>
+
+        {/* Device support — expandable details */}
+        <DeviceSupport lang={lang} />
       </div>
     </div>
   );
