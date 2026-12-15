@@ -439,7 +439,7 @@ export const translations = {
       send: 'መልእክት ይላኩ',
       devProfile: 'የዲዛይነሩ መገለጫ',
       devRole: 'ፈጣን የድረ-ገጽ አልሚ',
-      devTeam: 'D/N አብሳለው በላይነህ',
+      devTeam: 'ዲ/ን አብሳለው በላይነህ',
       devAge: 'ዕድሜ',
       devExperience: 'የስራ ልምድ',
       devAgeValue: '17 ዓመት',
