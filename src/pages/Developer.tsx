@@ -199,7 +199,7 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ lang }) => {
                   </div>
                 </div>
                 <h2 className="mt-5 font-serif text-xl font-bold text-slate-900 dark:text-white">
-                  {lang === 'am' ? 'D/N ሰመርጌታ በላይነህ' : 'D/N SEMERGETA BELAYNEH'}
+                  {lang === 'am' ? 'ዲ/ን ሰመርጌታ በላይነህ' : 'D/N SEMERGETA BELAYNEH'}
                 </h2>
                 <div className="mt-2 flex items-center gap-2">
                   <span className="h-px w-6 bg-church-gold/50" />
