@@ -60,15 +60,15 @@ const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="v2-glass rounded-3xl p-7 transition-colors duration-500"
+              className="v2-glass rounded-3xl p-8 md:p-9 transition-colors duration-500"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 shadow-lg dark:bg-amber-500/10 dark:text-amber-400">
-                  <MapPin className="h-5 w-5" />
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 shadow-lg dark:bg-amber-500/10 dark:text-amber-400">
+                  <MapPin className="h-6 w-6" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-sans text-[10px] font-bold uppercase tracking-[0.28em] text-amber-600 dark:text-amber-300">{t.address}</p>
-                  <p className="mt-0.5 font-sans text-sm font-medium text-slate-900 dark:text-white break-words">{t.addressValue}</p>
+                  <p className="font-sans text-[11px] font-bold uppercase tracking-[0.28em] text-amber-600 dark:text-amber-300">{t.address}</p>
+                  <p className="mt-1 font-sans text-base md:text-lg font-medium text-slate-900 dark:text-white break-words">{t.addressValue}</p>
                 </div>
               </div>
               <div className="mt-4 flex items-center">
@@ -94,15 +94,15 @@ const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
               initial={{ opacity: 0, x: -36 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="v2-glass rounded-3xl p-7 transition-colors duration-500"
+              className="v2-glass rounded-3xl p-8 md:p-9 transition-colors duration-500"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-lg dark:bg-slate-700">
-                  <Phone className="h-5 w-5" />
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-lg dark:bg-slate-700">
+                  <Phone className="h-6 w-6" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-sans text-[10px] font-bold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400">{lang === 'am' ? 'እናንተ ላለሙያዎች' : 'Contact Person'}</p>
-                  <p className="mt-0.5 font-sans text-sm font-bold text-slate-900 dark:text-white">+251 (11) 612 3456</p>
+                  <p className="font-sans text-[11px] font-bold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400">{lang === 'am' ? 'ስልክ' : 'Phone'}</p>
+                  <p className="mt-1 font-sans text-base md:text-lg font-bold text-slate-900 dark:text-white">+251 (11) 612 3456</p>
                   <a
                     href="tel:+251116123456"
                     className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-amber-600 transition-all hover:text-amber-700 active:scale-95 dark:hover:text-amber-400"
