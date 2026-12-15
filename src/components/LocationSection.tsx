@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, ExternalLink, Copy, Check, Car, TrainFront, Minimize2 } from 'lucide-react';
+import { MapPin, Phone, ExternalLink, Copy, Check, Car, Navigation } from 'lucide-react';
 
 import { Language, translations } from '../translations';
 
@@ -180,21 +180,15 @@ const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
             {/* Transport cards */}
             {([
               {
-                icon: Minimize2,
-                title: t.lightRail,
-                note: lang === 'am' ? 'ወሎ ሰፈር ጣቢያ ላይ ይወረዱ' : 'Get off at Bole Welo Sefer Station',
-                color: 'from-slate-100 to-slate-50',
-              },
-              {
                 icon: Car,
                 title: t.bus,
-                note: lang === 'am' ? 'አንበሳ አውቶቡስ / የሕዝብ ትራንስፖርት: በቀጥታ በመገንጠያው ላይ ይቆማሉ' : 'Anbessa Bus / Public Transport: Multiple lines stop directly at the intersection.',
+                note: lang === 'am' ? 'አንበሳ አውቶቡስ / የሕዝብ ትራንስፖርት: በቀጥታ በመገንጠያው ላይ ይቆማሉ' : 'Multiple public transport lines stop directly at the intersection.',
                 color: 'from-slate-100 to-slate-50',
               },
               {
-                icon: TrainFront,
+                icon: Navigation,
                 title: t.car,
-                note: lang === 'am' ? 'ራይድ/ታክሲ: መድረሻዎን "ወሎ ሰፈር ማዞሪያ" ብለው ይጠቀሙ' : 'Ride/Taxi: Use "Welo Sefer Mazoria" as your destination.',
+                note: lang === 'am' ? 'ራይድ/ታክሲ: መድረሻዎን "ወሎ ሰፈር ማዞሪያ" ብለው ይጠቀሙ' : 'Use "Welo Sefer Mazoria" as your destination.',
                 color: 'from-slate-100 to-slate-50',
               },
             ] as const).map((item, idx) => (
@@ -203,9 +197,9 @@ const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                 initial={{ opacity: 0, x: 36 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.7, delay: 0.3 + idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="v2-glass flex items-start gap-4 rounded-3xl p-7 transition-colors duration-500"
+                className="v2-glass flex items-start gap-4 rounded-3xl p-6 transition-colors duration-500"
               >
-                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${item.color} text-amber-600 shadow-lg`}>
+                <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${item.color} text-amber-600 shadow-lg`}>
                   <item.icon className="h-5 w-5" />
                 </div>
                 <div className="flex-1">
