@@ -180,6 +180,57 @@ const HistorySection: React.FC<HistorySectionProps> = ({ lang }) => {
                 </div>
               </div>
             </div>
+
+            {/* Sunday School photos */}
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <motion.figure
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px 0px' }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="v2-glass overflow-hidden rounded-3xl shadow-elev-2"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}sunday-school-founder.jpg`}
+                  alt={lang === 'am' ? 'የሰንበት ትምህርት ቤት መስራች' : 'Founder of the Sunday School'}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-72 w-full object-cover sm:h-80 md:h-[22rem]"
+                />
+                <figcaption className="px-5 py-4">
+                  <p className="font-serif text-lg font-bold text-slate-900 dark:text-slate-100">
+                    {lang === 'am' ? 'የሰንበት ትምህርት ቤት መስራች' : 'Founder of the Sunday School'}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    {lang === 'am' ? 'የሰንበት ትምህርት አገልግሎት መሠረት' : 'A foundation of our Sunday School ministry'}
+                  </p>
+                </figcaption>
+              </motion.figure>
+
+              <motion.figure
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px 0px' }}
+                transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="v2-glass overflow-hidden rounded-3xl shadow-elev-2"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}senbet-temariwoch.jpg`}
+                  alt={lang === 'am' ? 'የሰንበት ትምህርት ቤት ተማሪዎች' : 'Sunday School Students'}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-72 w-full object-cover sm:h-80 md:h-[22rem]"
+                />
+                <figcaption className="px-5 py-4">
+                  <p className="font-serif text-lg font-bold text-slate-900 dark:text-slate-100">
+                    {lang === 'am' ? 'የሰንበት ትምህርት ቤት ተማሪዎች' : 'Sunday School Students'}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    {lang === 'am' ? 'በእምነት እና በትምህርት የሚያድጉ ታዳጊዎች' : 'Growing in faith and learning together'}
+                  </p>
+                </figcaption>
+              </motion.figure>
+            </div>
           </div>
         </div>
       </div>
