@@ -2,7 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/welo-sefer-church/',
+  // GitHub Pages needs the repo base path; Vercel serves from root.
+  base: process.env.VERCEL ? '/' : '/welo-sefer-church/',
   plugins: [react()],
   server: {
     port: 3000,
