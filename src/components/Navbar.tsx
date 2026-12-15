@@ -301,7 +301,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, theme, toggleLang, toggleTheme })
       {/* Feast Info Popup — upgraded */}
       <AnimatePresence>
         {showFeastPopup && (
-          <div className="fixed inset-0 z-40">
+          <div className="fixed inset-0 z-40 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -314,7 +314,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, theme, toggleLang, toggleTheme })
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ type: 'spring', damping: 24, stiffness: 300 }}
-              className="absolute left-1/2 top-1/2 w-[92%] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border border-church-gold/20 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.45)] dark:bg-slate-900"
+              className="relative w-full max-w-lg rounded-[2rem] border border-church-gold/20 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.45)] dark:bg-slate-900"
             >
               <div className="rounded-t-[2rem] bg-gradient-to-r from-church-gold/10 via-church-blue/5 to-church-gold/5 px-5 py-5 sm:px-7 sm:py-6 border-b border-church-gold/10">
                 <div className="flex items-center justify-between">
